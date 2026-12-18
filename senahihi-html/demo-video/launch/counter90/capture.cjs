@@ -7,6 +7,21 @@ page.setDefaultTimeout(3500)
 const clock=t=>page.clock.setFixedTime(new Date('2026-12-13T'+t+':00+07:00'))
 await clock('06:12')
 await page.goto(pathToFileURL(path.resolve('../../../prototype.html')).href);await page.evaluate(()=>document.fonts.ready);
+// Carry the sample correction from the previous morning into the same ledger.
+// This keeps the opening total intact and gives the picker an actual dated sale.
+await page.evaluate(()=>{
+ const scenario=id=>document.querySelector('[data-scenario="'+id+'"]').click()
+ const key='senahihi-prototype-v1',read=()=>JSON.parse(localStorage.getItem(key))
+ scenario('correction')
+ const sale=read().events.find(e=>e.id==='demo-correction-hai')
+ scenario('debt')
+ const ledger=read(),hai=ledger.customers.find(c=>c.id==='hai')
+ if(sale.amount!==hai.opening)throw Error('Unexpected opening balance')
+ hai.opening=0
+ ledger.events.push({...sale,day:'2026-12-12'})
+ localStorage.setItem(key,JSON.stringify(ledger))
+})
+await page.reload();await page.evaluate(()=>document.fonts.ready);
 await page.addStyleTag({content:'*{transition:none!important;animation:none!important;caret-color:transparent!important;scrollbar-width:none!important}*:focus{outline:0!important} .toast{display:none!important}'});
 await page.addStyleTag({content:`
 .phone[data-screen=w02]:has(.transaction) .customer-identity{padding:3px 0}
@@ -18,8 +33,10 @@ await page.addStyleTag({content:`
 .phone[data-screen=w02]:has(.transaction) .transaction .tag{position:absolute;right:0;bottom:9px;font-size:11px;padding:1px 5px}
 .phone[data-screen=w02]:has(.transaction) .balance-after{margin-top:3px}
 .phone[data-screen=w02]:has(.transaction) .data-row{padding:6px 0!important}
-.phone[data-screen=w08] .private-balance{margin:10px 0}
-.phone[data-screen=w08] .transaction{padding:9px 0}
+.phone[data-screen=w08] .transaction{padding:5px 0}
+.phone[data-screen=w08] .private-balance{margin:5px 0}
+.phone[data-screen=w02]:has(.transaction) .transaction{padding:4px 0}
+.phone[data-screen=w02]:has(.transaction) .customer-identity{padding:0}
 .phone[data-screen=w08] .section-label{margin:8px 0}
 .phone[data-screen=w08] .screen-body{padding-bottom:6px}
 `});
@@ -32,19 +49,31 @@ async function shot(name,check){
  await phone.screenshot({path:'frames/'+name+'.png'});
  screens[name]={code:await phone.getAttribute('data-screen'),text};
  console.log(name,screens[name].code,await el('.screen-body').evaluate(a=>a.scrollHeight-a.clientHeight))
- data[name]=await phone.evaluate(p=>{const r=p.getBoundingClientRect(),res={};for(const n of p.querySelectorAll('button,input,textarea,.customer-row,.balance-card,.amount-entry,.balance-preview,.receipt,.comparison,.summary-primary,.day-block,.transaction,.audit-box,.private-balance,.search-box,.customer-chip,.section-label,.customer-identity,.field,.screen-body,.action-grid,.receipt-title,.backup-card,.sync-hero,.data-row,[data-message-preview],.radio-option,.profile-choice,.dialog')){const b=n.getBoundingClientRect();if(!b.width)continue;const k=n.dataset.action||n.name||n.classList[0];(res[k]??=[]).push([b.x-r.x,b.y-r.y,b.width,b.height].map(Math.round))}return res})
+ data[name]=await phone.evaluate(p=>{const r=p.getBoundingClientRect(),res={};for(const n of p.querySelectorAll('button,input,textarea,.customer-row,.balance-card,.amount-entry,.balance-preview,.receipt,.comparison,.summary-primary,.day-block,.transaction,.audit-box,.private-balance,.search-box,.customer-chip,.section-label,.customer-identity,.field,.screen-body,.action-grid,.receipt-title,.backup-card,.sync-hero,.data-row,[data-message-preview],.radio-option,.profile-choice,.dialog,.sale-goods,.sale-prices,[data-receipt-details],.day-entry')){const b=n.getBoundingClientRect();if(!b.width)continue;const k=n.dataset.action||n.name||(n.hasAttribute('data-receipt-details')?'item-details':n.classList[0]);(res[k]??=[]).push([b.x-r.x,b.y-r.y,b.width,b.height].map(Math.round))}return res})
  fs.writeFileSync('frames/areas.json',JSON.stringify(data));fs.writeFileSync('frames/screens.json',JSON.stringify(screens,null,2));
 }
 await shot('home');await act('go:w21');await fill('alias','Bà Tư');await shot('match');await act('go:w01');await fill('search','Bà');await shot('typing');await fill('search','Bà Tư');await shot('found');await act('customer:tu');await shot('private','••••');await act('reveal');await shot('open','200.000');
 await act('new-debt');await fill('amount','');await shot('blank');
 await act('go:w04');await fill('goods','2 sọt cà chua');await fill('sale','180.000');await fill('paidNow','80.000');await shot('details');await act('use-details');await shot('debt','300.000');
 await page.evaluate(()=>{const original=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){Storage.prototype.setItem=original;throw new Error('demo: storage temporarily unavailable')}})
-await act('save-debt');await shot('fail');await act('retry-save');await shot('saved','300.000');await act('go:w02');await shot('afterDebt','••••');
+await act('save-debt');await shot('fail');await act('retry-save');await shot('saved','300.000');await act('go:w02');await shot('afterDebt','2 sọt cà chua');
+assert(!screens.afterDebt.text.includes('180.000'))
+await act('reveal');await shot('showGoods','180.000');
 await clock('06:14');await act('new-payment');await fill('amount','');await shot('payBlank');await act('amount:50.000');await shot('pay','250.000');await act('save-payment');await shot('paid','250.000');await act('go:w02');await shot('afterPay','••••');await act('go:w08');await shot('history','250.000');
 await clock('06:15');await act('close-private');await act('go:w19');await act('go:w14');await shot('remind');await act('reminder-choice');await shot('draft');await act('keep-reminder-draft');await net();await act('go:w14');await act('reminder-choice');await shot('message','250.000');
-await jump('w12');await act('sync');await clock('06:17');await jump('w11');await act('select-operator:hieu');await fill('pin','1234');await act('switch-operator');await act('go:w01');await act('customer:hai');await jump('w09');await shot('error','150.000');await act('propose-correction');await act('go:w11');await act('select-operator:thao');await fill('pin','2468');await shot('switch');await act('switch-operator');await act('go:w10');await shot('approve','100.000');await act('approve-correction');await act('go:w01');await act('customer:hai');await act('reveal');await shot('fixed','100.000');
+await jump('w12');await act('sync');await clock('06:17');await jump('w11');await act('select-operator:hieu');await fill('pin','1234');await act('switch-operator');await act('go:w01');await act('customer:hai');await act('reveal');await shot('choose','Sửa khoản ghi');
+await act('choose-correction');await shot('picker','Chọn khoản cần sửa');
+assert.match(screens.picker.text,/150.000 ₫.*06:10.*Hiếu/)
+await el('[data-dialog-option="0"]').click();
+await fill('corrected','100.000');await fill('reason','Ghi thừa 50.000 đồng.');
+await shot('error','150.000');await act('propose-correction');
+await act('reveal');await shot('pending','150.000');
+await act('go:w19');await act('go:w11');await act('select-operator:thao');await fill('pin','2468');await shot('switch');await act('switch-operator');await shot('ownerMenu','Đề nghị sửa sổ');await act('go:w10');await shot('approve','100.000');await act('approve-correction');await act('go:w01');await act('customer:hai');await act('reveal');await shot('fixed','100.000');assert.match(screens.fixed.text,/150.000 ₫[\s\S]*−50.000 ₫/);
 await jump('w12');await act('sync');await clock('07:05');await act('go:w19');await shot('menu');await act('go:w20');await shot('privacy');await act('go:w19');await act('go:w17');await shot('backup');
 const dl=page.waitForEvent('download');await act('export-backup');const file=await dl;await file.saveAs('work/SoCho_13-12-2026.json');await shot('copy');await act('go:w18');await el('[name=backupFile]').setInputFiles('work/SoCho_13-12-2026.json');await el('[data-restore-checks]').waitFor();await el('[name=restoreConsent]').check();await shot('restore');await act('restore-backup');await shot('confirm');await el('[data-dialog-option="0"]').click();await el('[data-screen=w17]').waitFor();await jump('w16');await shot('day','350.000');await act('summary-entries');await shot('entries');
+for(const k of ['saved','showGoods','history','entries']){
+ for(const value of ['2 sọt cà chua','180.000','80.000'])assert(screens[k].text.includes(value),k+' '+value)
+}
 await clock('06:24');await scene('seafood');await shot('queue');await net();await act('go:w13');await shot('duplicate');await act('keep-both');await act('sync');await shot('synced');
 assert.equal(new Set(Object.values(screens).map(x=>x.code)).size,22);
 }finally{await b.close()}

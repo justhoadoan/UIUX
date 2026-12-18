@@ -17,11 +17,11 @@
   },
   "private": {
     "code": "w02",
-    "text": "06:12\nSạp chị Thảo\nChị Thảo   Chủ sạp\nKhông có mạng\nSổ khách\nTư\nBà Tư\n\nCả nhà mua chung\n\nKhách này còn nợ\nHiện\n••••••₫\nGhi thêm nợ\nKhách trả nợ\nXem sổ cùng khách\nCác khoản đã ghi\nNợ từ hôm trước\n•••• ₫\nKhách hàng\nHôm nay\nThêm"
+    "text": "06:12\nSạp chị Thảo\nChị Thảo   Chủ sạp\nKhông có mạng\nSổ khách\nTư\nBà Tư\n\nCả nhà mua chung\n\nKhách này còn nợ\nHiện\n••••••₫\nGhi thêm nợ\nKhách trả nợ\nXem sổ cùng khách\nCác khoản đã ghi\nSửa khoản ghi\nNợ từ hôm trước\n•••• ₫\nKhách hàng\nHôm nay\nThêm"
   },
   "open": {
     "code": "w02",
-    "text": "06:12\nSạp chị Thảo\nChị Thảo   Chủ sạp\nKhông có mạng\nSổ khách\nTư\nBà Tư\n\nCả nhà mua chung\n\nKhách này còn nợ\nẨn\n200.000₫\nGhi thêm nợ\nKhách trả nợ\nXem sổ cùng khách\nCác khoản đã ghi\nNợ từ hôm trước\n200.000 ₫\nKhách hàng\nHôm nay\nThêm"
+    "text": "06:12\nSạp chị Thảo\nChị Thảo   Chủ sạp\nKhông có mạng\nSổ khách\nTư\nBà Tư\n\nCả nhà mua chung\n\nKhách này còn nợ\nẨn\n200.000₫\nGhi thêm nợ\nKhách trả nợ\nXem sổ cùng khách\nCác khoản đã ghi\nSửa khoản ghi\nNợ từ hôm trước\n200.000 ₫\nKhách hàng\nHôm nay\nThêm"
   },
   "blank": {
     "code": "w03",
@@ -41,11 +41,15 @@
   },
   "saved": {
     "code": "w05",
-    "text": "06:12\nSạp chị Thảo\nChị Thảo   Chủ sạp\nMất mạng   1 khoản chưa gửi\nPhiếu ghi sổ\nĐã lưu\nTư\nBà Tư\nCả nhà mua chung\nKhoản vừa ghi\nMua nợ\nSố tiền\n100.000 ₫\nNgười ghi\nChị Thảo   06:12\nKhách còn nợ\n300.000 ₫\nVề danh sách khách\nXem sổ khách"
+    "text": "06:12\nSạp chị Thảo\nChị Thảo   Chủ sạp\nMất mạng   1 khoản chưa gửi\nPhiếu ghi sổ\nĐã lưu\nTư\nBà Tư\nCả nhà mua chung\nKhoản vừa ghi\nMua nợ\n2 sọt cà chua\nTiền hàng 180.000 ₫\nTrả ngay 80.000 ₫\nNợ lần này\n100.000 ₫\nNgười ghi\nChị Thảo   06:12\nKhách còn nợ\n300.000 ₫\nVề danh sách khách\nXem sổ khách"
   },
   "afterDebt": {
     "code": "w02",
-    "text": "06:12\nSạp chị Thảo\nChị Thảo   Chủ sạp\nMất mạng   1 khoản chưa gửi\nSổ khách\nTư\nBà Tư\n\nCả nhà mua chung\n\nKhách này còn nợ\nHiện\n••••••₫\nGhi thêm nợ\nKhách trả nợ\nXem sổ cùng khách\nCác khoản đã ghi\nNợ từ hôm trước\n•••• ₫\n+\nMua nợ\n•••• ₫\n06:12   Chị Thảo\nCòn nợ •••• ₫\nChưa gửi lên mạng\nKhách hàng\nHôm nay\nThêm"
+    "text": "06:12\nSạp chị Thảo\nChị Thảo   Chủ sạp\nMất mạng   1 khoản chưa gửi\nSổ khách\nTư\nBà Tư\n\nCả nhà mua chung\n\nKhách này còn nợ\nHiện\n••••••₫\nGhi thêm nợ\nKhách trả nợ\nXem sổ cùng khách\nCác khoản đã ghi\nSửa khoản ghi\nNợ từ hôm trước\n•••• ₫\n+\nMua nợ\n•••• ₫\n2 sọt cà chua\n06:12   Chị Thảo\nCòn nợ •••• ₫\nChưa gửi lên mạng\nKhách hàng\nHôm nay\nThêm"
+  },
+  "showGoods": {
+    "code": "w02",
+    "text": "06:12\nSạp chị Thảo\nChị Thảo   Chủ sạp\nMất mạng   1 khoản chưa gửi\nSổ khách\nTư\nBà Tư\n\nCả nhà mua chung\n\nKhách này còn nợ\nẨn\n300.000₫\nGhi thêm nợ\nKhách trả nợ\nXem sổ cùng khách\nCác khoản đã ghi\nSửa khoản ghi\nNợ từ hôm trước\n200.000 ₫\n+\nMua nợ\n+100.000 ₫\n2 sọt cà chua\nTiền hàng 180.000 ₫\nTrả ngay 80.000 ₫\n06:12   Chị Thảo\nCòn nợ 300.000 ₫\nChưa gửi lên mạng\nKhách hàng\nHôm nay\nThêm"
   },
   "payBlank": {
     "code": "w07",
@@ -57,15 +61,15 @@
   },
   "paid": {
     "code": "w05",
-    "text": "06:14\nSạp chị Thảo\nChị Thảo   Chủ sạp\nMất mạng   2 khoản chưa gửi\nPhiếu ghi sổ\nĐã lưu\nTư\nBà Tư\nCả nhà mua chung\nKhoản vừa ghi\nKhách trả nợ\nSố tiền\n50.000 ₫\nNgười ghi\nChị Thảo   06:14\nKhách còn nợ\n250.000 ₫\nVề danh sách khách\nXem sổ khách"
+    "text": "06:14\nSạp chị Thảo\nChị Thảo   Chủ sạp\nMất mạng   2 khoản chưa gửi\nPhiếu ghi sổ\nĐã lưu\nTư\nBà Tư\nCả nhà mua chung\nKhoản vừa ghi\nKhách trả nợ\nĐã nhận\n50.000 ₫\nNgười ghi\nChị Thảo   06:14\nKhách còn nợ\n250.000 ₫\nVề danh sách khách\nXem sổ khách"
   },
   "afterPay": {
     "code": "w02",
-    "text": "06:14\nSạp chị Thảo\nChị Thảo   Chủ sạp\nMất mạng   2 khoản chưa gửi\nSổ khách\nTư\nBà Tư\n\nCả nhà mua chung\n\nKhách này còn nợ\nHiện\n••••••₫\nGhi thêm nợ\nKhách trả nợ\nXem sổ cùng khách\nCác khoản đã ghi\nNợ từ hôm trước\n•••• ₫\n+\nMua nợ\n•••• ₫\n06:12   Chị Thảo\nCòn nợ •••• ₫\nChưa gửi lên mạng\n−\nKhách trả nợ\n•••• ₫\n06:14   Chị Thảo\nCòn nợ •••• ₫\nChưa gửi lên mạng\nKhách hàng\nHôm nay\nThêm"
+    "text": "06:14\nSạp chị Thảo\nChị Thảo   Chủ sạp\nMất mạng   2 khoản chưa gửi\nSổ khách\nTư\nBà Tư\n\nCả nhà mua chung\n\nKhách này còn nợ\nHiện\n••••••₫\nGhi thêm nợ\nKhách trả nợ\nXem sổ cùng khách\nCác khoản đã ghi\nSửa khoản ghi\nNợ từ hôm trước\n•••• ₫\n+\nMua nợ\n•••• ₫\n2 sọt cà chua\n06:12   Chị Thảo\nCòn nợ •••• ₫\nChưa gửi lên mạng\n−\nKhách trả nợ\n•••• ₫\n06:14   Chị Thảo\nCòn nợ •••• ₫\nChưa gửi lên mạng\nKhách hàng\nHôm nay\nThêm"
   },
   "history": {
     "code": "w08",
-    "text": "06:14\nSạp chị Thảo\nChị Thảo   Chủ sạp\nMất mạng   2 khoản chưa gửi\nXem sổ cùng khách\nRiêng tư\nBà Tư\n\nCả nhà mua chung\n\n250.000 ₫\n\nKhách còn nợ\n\nCác khoản đã ghi\nNợ từ hôm trước\n200.000 ₫\n+\nMua nợ\n+100.000 ₫\n06:12   Chị Thảo\nCòn nợ 300.000 ₫\nChưa gửi lên mạng\n−\nKhách trả nợ\n−50.000 ₫\n06:14   Chị Thảo\nCòn nợ 250.000 ₫\nChưa gửi lên mạng\nBáo khoản ghi sai\nĐóng"
+    "text": "06:14\nSạp chị Thảo\nChị Thảo   Chủ sạp\nMất mạng   2 khoản chưa gửi\nXem sổ cùng khách\nRiêng tư\nBà Tư\n\nCả nhà mua chung\n\n250.000 ₫\n\nKhách còn nợ\n\nCác khoản đã ghi\nNợ từ hôm trước\n200.000 ₫\n+\nMua nợ\n+100.000 ₫\n2 sọt cà chua\nTiền hàng 180.000 ₫\nTrả ngay 80.000 ₫\n06:12   Chị Thảo\nCòn nợ 300.000 ₫\nChưa gửi lên mạng\n−\nKhách trả nợ\n−50.000 ₫\n06:14   Chị Thảo\nCòn nợ 250.000 ₫\nChưa gửi lên mạng\nBáo khoản ghi sai\nĐóng"
   },
   "remind": {
     "code": "w14",
@@ -79,21 +83,37 @@
     "code": "w22",
     "text": "06:15\nSạp chị Thảo\nChị Thảo   Chủ sạp\n2 khoản chưa gửi\nXem trước tin nhắn\nTư\nBà Tư   Mua cho gia đình\nKhách còn nợ\n250.000 ₫\nNội dung\nSửa tin\nTin nhắn riêng\n\nBà Tư ơi, sổ bên sạp ghi mình còn nợ 250.000 đồng. Mình xem lại giúp nhé. Cảm ơn nhiều!\n\nGửi tin nhắn\nQuay lại"
   },
+  "choose": {
+    "code": "w02",
+    "text": "06:17\nSạp chị Thảo\nHiếu   Phụ bán\nSổ đã cập nhật\nSổ khách\nHai\nChị Hai\n\nÁo xanh   Lấy hàng buổi sáng\n\nKhách này còn nợ\nẨn\n150.000₫\nGhi thêm nợ\nKhách trả nợ\nXem sổ cùng khách\nCác khoản đã ghi\nSửa khoản ghi\nNợ từ hôm trước\n0 ₫\n+\nMua nợ\n+150.000 ₫\n12/12/2026   06:10   Hiếu\nCòn nợ 150.000 ₫\nKhách hàng\nHôm nay\nThêm"
+  },
+  "picker": {
+    "code": "w02",
+    "text": "06:17\nSạp chị Thảo\nHiếu   Phụ bán\nSổ đã cập nhật\nSổ khách\nHai\nChị Hai\n\nÁo xanh   Lấy hàng buổi sáng\n\nKhách này còn nợ\nẨn\n150.000₫\nGhi thêm nợ\nKhách trả nợ\nXem sổ cùng khách\nCác khoản đã ghi\nSửa khoản ghi\nNợ từ hôm trước\n0 ₫\n+\nMua nợ\n+150.000 ₫\n12/12/2026   06:10   Hiếu\nCòn nợ 150.000 ₫\nKhách hàng\nHôm nay\nThêm\nChọn khoản cần sửa\n\nChọn đúng giao dịch của Chị Hai.\n\nMua nợ   150.000 ₫   06:10   HiếuQuay lại"
+  },
   "error": {
     "code": "w09",
-    "text": "06:17\nSạp chị Thảo\nHiếu   Phụ bán\nSổ đã cập nhật\nSửa khoản ghi\nHai\nChị Hai\nÁo xanh   Lấy hàng buổi sáng\nĐã ghi\nGhi nợ\n150.000 ₫\n\nHôm nay, 06:10   Hiếu\n\nSố tiền đúng (₫)\nLý do sửa\nTiền nợ thay đổi\nGiảm 50.000 ₫\nCần chủ sạp duyệt\nGửi chủ sạp duyệt"
+    "text": "06:17\nSạp chị Thảo\nHiếu   Phụ bán\nSổ đã cập nhật\nSửa khoản ghi\nHai\nChị Hai\nÁo xanh   Lấy hàng buổi sáng\nĐã ghi\nMua nợ\n150.000 ₫\n\n06:10   Hiếu\n\nSố tiền đúng (₫)\nLý do sửa\nTiền nợ thay đổi\nGiảm 50.000 ₫\nCần chủ sạp duyệt\nGửi chủ sạp duyệt"
+  },
+  "pending": {
+    "code": "w02",
+    "text": "06:17\nSạp chị Thảo\nHiếu   Phụ bán\nSổ đã cập nhật\nSổ khách\nHai\nChị Hai\n\nÁo xanh   Lấy hàng buổi sáng\n\nKhách này còn nợ\nẨn\n150.000₫\nGhi thêm nợ\nKhách trả nợ\nXem sổ cùng khách\nCác khoản đã ghi\nSửa khoản ghi\nNợ từ hôm trước\n0 ₫\n+\nMua nợ\n+150.000 ₫\n12/12/2026   06:10   Hiếu\nCòn nợ 150.000 ₫\nKhách hàng\nHôm nay\nThêm"
   },
   "switch": {
     "code": "w11",
     "text": "06:17\nSạp chị Thảo\nHiếu   Phụ bán\nSổ đã cập nhật\nĐổi người ghi\n\nĐang dùng: Hiếu   Phụ bán\n\nAi sẽ ghi sổ?\nH\nHiếu\nPhụ bán\nTh\nChị Thảo\nChủ sạp\nMã PIN của người vừa chọn (4 số)\nĐổi người ghi"
   },
+  "ownerMenu": {
+    "code": "w19",
+    "text": "06:17\nSạp chị Thảo\nChị Thảo   Chủ sạp\nSổ đã cập nhật\nThêm\nTh\nChị Thảo\n\nChủ sạp\n\nĐang dùng\nSạp chị Thảo\nĐổi người ghi\nCập nhật sổ\nĐã gửi hết\nĐề nghị sửa sổ\n1\nNhắc khách trả nợ\nSao lưu và lấy lại sổ\nQuyền riêng tư\nNgôn ngữ\nTiếng Việt\nKhóa bằng mã PIN\nKhách hàng\nHôm nay\nThêm"
+  },
   "approve": {
     "code": "w10",
-    "text": "06:17\nSạp chị Thảo\nChị Thảo   Chủ sạp\nSổ đã cập nhật\nDuyệt chỉnh sửa\nHai\nChị Hai\nÁo xanh   Lấy hàng buổi sáng\nĐã ghi\n150.000 ₫\nMuốn sửa thành\n100.000 ₫\nTiền nợ thay đổi\nGiảm 50.000 ₫\nLý do\n\nGhi thừa 50.000 đồng.\n\nH\n\nHiếu đề nghị sửa\n\nHôm nay, 06:12\n\nChờ duyệt\nĐồng ý sửa\nTừ chối\nĐể sau"
+    "text": "06:17\nSạp chị Thảo\nChị Thảo   Chủ sạp\nSổ đã cập nhật\nDuyệt chỉnh sửa\nHai\nChị Hai\nÁo xanh   Lấy hàng buổi sáng\nĐã ghi\n150.000 ₫\nMuốn sửa thành\n100.000 ₫\nTiền nợ thay đổi\nGiảm 50.000 ₫\nLý do\n\nGhi thừa 50.000 đồng.\n\nH\n\nHiếu đề nghị sửa\n\n06:17\n\nChờ duyệt\nĐồng ý sửa\nTừ chối\nĐể sau"
   },
   "fixed": {
     "code": "w02",
-    "text": "06:17\nSạp chị Thảo\nChị Thảo   Chủ sạp\n1 khoản chưa gửi\nSổ khách\nHai\nChị Hai\n\nÁo xanh   Lấy hàng buổi sáng\n\nKhách này còn nợ\nẨn\n100.000₫\nGhi thêm nợ\nKhách trả nợ\nXem sổ cùng khách\nCác khoản đã ghi\nNợ từ hôm trước\n150.000 ₫\n−\nSửa giảm nợ\n−50.000 ₫\n06:17   Chị Thảo\nCòn nợ 100.000 ₫\nChưa gửi lên mạng\nKhách hàng\nHôm nay\nThêm"
+    "text": "06:17\nSạp chị Thảo\nChị Thảo   Chủ sạp\n1 khoản chưa gửi\nSổ khách\nHai\nChị Hai\n\nÁo xanh   Lấy hàng buổi sáng\n\nKhách này còn nợ\nẨn\n100.000₫\nGhi thêm nợ\nKhách trả nợ\nXem sổ cùng khách\nCác khoản đã ghi\nSửa khoản ghi\nNợ từ hôm trước\n0 ₫\n+\nMua nợ\n+150.000 ₫\n12/12/2026   06:10   Hiếu\nCòn nợ 150.000 ₫\n−\nSửa giảm nợ\n−50.000 ₫\n06:17   Chị Thảo\nCòn nợ 100.000 ₫\nChưa gửi lên mạng\nKhách hàng\nHôm nay\nThêm"
   },
   "menu": {
     "code": "w19",
@@ -121,11 +141,11 @@
   },
   "day": {
     "code": "w16",
-    "text": "07:05\nSạp chị Thảo\nChị Thảo   Chủ sạp\nSổ đã cập nhật\nHôm nay\n13/12/2026\nTổng nợ của tất cả khách\n350.000 ₫\nNợ từ hôm trước\n350.000 ₫\nMua nợ hôm nay\n+100.000 ₫\nKhách trả nợ\n−50.000 ₫\nSửa khoản nợ\n−50.000 ₫\nTiền bán hàng hôm nay\n180.000 ₫\nKhách trả ngay\n80.000 ₫\nKhách mua nợ\n100.000 ₫\nTiền đã thu hôm nay\n130.000 ₫\nKhách trả ngay\n80.000 ₫\nKhách trả nợ\n50.000 ₫\nXem từng khoản hôm nay\nKhách hàng\nHôm nay\nThêm"
+    "text": "07:05\nSạp chị Thảo\nChị Thảo   Chủ sạp\nSổ đã cập nhật\nHôm nay\n13/12/2026\nTổng nợ của tất cả khách\n350.000 ₫\nNợ từ hôm trước\n350.000 ₫\nMua nợ hôm nay\n+100.000 ₫\nKhách trả nợ\n−50.000 ₫\nSửa khoản nợ\n−50.000 ₫\nTiền bán hàng hôm nay\n180.000 ₫\nKhách trả ngay\n80.000 ₫\nKhách mua nợ\n100.000 ₫\nTiền đã thu hôm nay\n130.000 ₫\nKhách trả ngay\n80.000 ₫\nKhách trả nợ\n50.000 ₫\nXem từng khoản hôm nay\nĐơn gần nhất   2 sọt cà chua\nKhách hàng\nHôm nay\nThêm"
   },
   "entries": {
     "code": "w16",
-    "text": "07:05\nSạp chị Thảo\nChị Thảo   Chủ sạp\nSổ đã cập nhật\nHôm nay\n13/12/2026\nTổng nợ của tất cả khách\n350.000 ₫\nNợ từ hôm trước\n350.000 ₫\nMua nợ hôm nay\n+100.000 ₫\nKhách trả nợ\n−50.000 ₫\nSửa khoản nợ\n−50.000 ₫\nTiền bán hàng hôm nay\n180.000 ₫\nKhách trả ngay\n80.000 ₫\nKhách mua nợ\n100.000 ₫\nTiền đã thu hôm nay\n130.000 ₫\nKhách trả ngay\n80.000 ₫\nKhách trả nợ\n50.000 ₫\nXem từng khoản hôm nay\nKhách hàng\nHôm nay\nThêm\nCác khoản trong ngày\n06:12   Bà Tư   Cả nhà mua chung\nMua nợ 100.000 ₫\nTiền hàng 180.000 ₫   Trả ngay 80.000 ₫\n06:14   Bà Tư   Cả nhà mua chung\nKhách trả nợ 50.000 ₫\n06:17   Chị Hai   Áo xanh   Lấy hàng buổi sáng\nSửa giảm nợ 50.000 ₫\nĐóng"
+    "text": "07:05\nSạp chị Thảo\nChị Thảo   Chủ sạp\nSổ đã cập nhật\nHôm nay\n13/12/2026\nTổng nợ của tất cả khách\n350.000 ₫\nNợ từ hôm trước\n350.000 ₫\nMua nợ hôm nay\n+100.000 ₫\nKhách trả nợ\n−50.000 ₫\nSửa khoản nợ\n−50.000 ₫\nTiền bán hàng hôm nay\n180.000 ₫\nKhách trả ngay\n80.000 ₫\nKhách mua nợ\n100.000 ₫\nTiền đã thu hôm nay\n130.000 ₫\nKhách trả ngay\n80.000 ₫\nKhách trả nợ\n50.000 ₫\nXem từng khoản hôm nay\nĐơn gần nhất   2 sọt cà chua\nKhách hàng\nHôm nay\nThêm\nCác khoản trong ngày\n06:12   Bà Tư   Cả nhà mua chung\nMua nợ 100.000 ₫\n2 sọt cà chua\nTiền hàng 180.000 ₫\nTrả ngay 80.000 ₫\n06:14   Bà Tư   Cả nhà mua chung\nKhách trả nợ 50.000 ₫\n06:17   Chị Hai   Áo xanh   Lấy hàng buổi sáng\nSửa giảm nợ 50.000 ₫\nĐóng"
   },
   "queue": {
     "code": "w12",

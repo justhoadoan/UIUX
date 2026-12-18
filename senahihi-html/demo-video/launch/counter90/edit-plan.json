@@ -603,16 +603,16 @@
     },
     {
       "frame": 690,
-      "endExclusive": 795,
+      "endExclusive": 765,
       "shot": "stamp",
       "title": "Saved|offline.",
       "transition": "ink sweep"
     },
     {
-      "frame": 795,
+      "frame": 765,
       "endExclusive": 885,
       "shot": "buyer",
-      "title": "A repayment.",
+      "title": "Two crates|of tomatoes.",
       "transition": "ink sweep"
     },
     {
@@ -645,34 +645,41 @@
     },
     {
       "frame": 1500,
-      "endExclusive": 1575,
+      "endExclusive": 1560,
       "shot": "letter",
       "title": "Back online.",
       "transition": "match cut"
     },
     {
-      "frame": 1575,
-      "endExclusive": 1665,
+      "frame": 1560,
+      "endExclusive": 1635,
       "shot": "helper",
-      "title": "Hiếu spots|a mistake.",
+      "title": "Find the|right entry.",
       "transition": "ink sweep"
     },
     {
-      "frame": 1665,
+      "frame": 1635,
       "endExclusive": 1725,
+      "shot": "pencil",
+      "title": "50,000 ₫|too much.",
+      "transition": "match cut"
+    },
+    {
+      "frame": 1725,
+      "endExclusive": 1785,
       "shot": "owner",
       "title": "Thảo signs in.",
       "transition": "match cut"
     },
     {
-      "frame": 1725,
-      "endExclusive": 1830,
+      "frame": 1785,
+      "endExclusive": 1845,
       "shot": "slip",
       "title": "150,000 ₫|to 100,000 ₫.",
       "transition": "ink sweep"
     },
     {
-      "frame": 1830,
+      "frame": 1845,
       "endExclusive": 1890,
       "shot": "stamp",
       "title": "Corrected.",
@@ -812,14 +819,14 @@
         "screen": "w02",
         "target": [
           20,
-          300,
+          282,
           350,
-          136
+          116
         ],
         "tapFrame": 390,
         "tapBox": [
           284,
-          312,
+          290,
           66,
           40
         ]
@@ -830,14 +837,14 @@
         "screen": "w02",
         "target": [
           20,
-          300,
+          282,
           350,
-          143
+          123
         ],
         "tapFrame": 435,
         "tapBox": [
           20,
-          462,
+          416,
           169,
           58
         ]
@@ -930,16 +937,16 @@
         ]
       },
       {
-        "frame": 735,
+        "frame": 720,
         "name": "saved",
         "screen": "w05",
         "target": [
           37,
-          509,
+          434,
           316,
-          58
+          60
         ],
-        "tapFrame": 795,
+        "tapFrame": 765,
         "tapBox": [
           20,
           776,
@@ -948,25 +955,43 @@
         ]
       },
       {
-        "frame": 795,
+        "frame": 765,
         "name": "afterDebt",
         "screen": "w02",
         "target": [
-          201,
-          369,
-          169,
-          58
+          20,
+          556,
+          350,
+          105
         ],
-        "tapFrame": 840,
+        "tapFrame": 810,
+        "tapBox": [
+          286,
+          265,
+          66,
+          40
+        ]
+      },
+      {
+        "frame": 810,
+        "name": "showGoods",
+        "screen": "w02",
+        "target": [
+          20,
+          556,
+          350,
+          127
+        ],
+        "tapFrame": 855,
         "tapBox": [
           201,
-          369,
+          363,
           169,
           58
         ]
       },
       {
-        "frame": 840,
+        "frame": 855,
         "name": "payBlank",
         "screen": "w07",
         "target": [
@@ -1047,14 +1072,14 @@
         "screen": "w02",
         "target": [
           20,
-          427,
+          421,
           350,
           44
         ],
         "tapFrame": 1200,
         "tapBox": [
           20,
-          427,
+          421,
           350,
           44
         ]
@@ -1065,9 +1090,9 @@
         "screen": "w08",
         "target": [
           20,
-          428,
+          407,
           350,
-          256
+          287
         ]
       },
       {
@@ -1076,7 +1101,7 @@
         "screen": "w08",
         "target": [
           20,
-          202,
+          197,
           350,
           133
         ],
@@ -1136,27 +1161,52 @@
         ]
       },
       {
-        "frame": 1575,
-        "name": "error",
-        "screen": "w09",
+        "frame": 1560,
+        "name": "choose",
+        "screen": "w02",
         "target": [
-          20,
-          275,
-          350,
-          129
+          260,
+          471,
+          110,
+          44
+        ],
+        "tapFrame": 1590,
+        "tapBox": [
+          260,
+          471,
+          110,
+          44
         ]
       },
       {
-        "frame": 1605,
+        "frame": 1590,
+        "name": "picker",
+        "screen": "w02",
+        "target": [
+          44,
+          402,
+          302,
+          76
+        ],
+        "tapFrame": 1635,
+        "tapBox": [
+          44,
+          402,
+          302,
+          76
+        ]
+      },
+      {
+        "frame": 1635,
         "name": "error",
         "screen": "w09",
         "target": [
           20,
-          371,
+          416,
           350,
-          283
+          277
         ],
-        "tapFrame": 1665,
+        "tapFrame": 1695,
         "tapBox": [
           20,
           772,
@@ -1165,7 +1215,25 @@
         ]
       },
       {
-        "frame": 1665,
+        "frame": 1695,
+        "name": "pending",
+        "screen": "w02",
+        "target": [
+          20,
+          260,
+          350,
+          94
+        ],
+        "tapFrame": 1725,
+        "tapBox": [
+          256,
+          776,
+          122,
+          53
+        ]
+      },
+      {
+        "frame": 1725,
         "name": "switch",
         "screen": "w11",
         "target": [
@@ -1174,7 +1242,7 @@
           350,
           80
         ],
-        "tapFrame": 1725,
+        "tapFrame": 1755,
         "tapBox": [
           20,
           772,
@@ -1183,14 +1251,21 @@
         ]
       },
       {
-        "frame": 1725,
-        "name": "approve",
-        "screen": "w10",
+        "frame": 1755,
+        "name": "ownerMenu",
+        "screen": "w19",
         "target": [
           20,
-          275,
+          419,
           350,
-          98
+          52
+        ],
+        "tapFrame": 1785,
+        "tapBox": [
+          20,
+          419,
+          350,
+          52
         ]
       },
       {
@@ -1199,11 +1274,11 @@
         "screen": "w10",
         "target": [
           20,
-          656,
+          275,
           350,
-          52
+          253
         ],
-        "tapFrame": 1830,
+        "tapFrame": 1845,
         "tapBox": [
           20,
           656,
@@ -1212,14 +1287,14 @@
         ]
       },
       {
-        "frame": 1830,
+        "frame": 1845,
         "name": "fixed",
         "screen": "w02",
         "target": [
           20,
-          538,
+          556,
           350,
-          88
+          160
         ]
       },
       {
@@ -1420,23 +1495,23 @@
           350,
           232
         ],
-        "tapFrame": 2595,
+        "tapFrame": 2580,
         "tapBox": [
           20,
           680,
           350,
-          48
+          64
         ]
       },
       {
-        "frame": 2595,
+        "frame": 2580,
         "name": "entries",
         "screen": "w16",
         "target": [
-          20,
-          177,
-          350,
-          490
+          44,
+          230,
+          302,
+          156
         ]
       }
     ]
