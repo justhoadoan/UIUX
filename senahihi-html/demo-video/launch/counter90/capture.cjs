@@ -60,7 +60,7 @@ await act('save-debt');await shot('fail');await act('retry-save');await shot('sa
 assert(!screens.afterDebt.text.includes('180.000'))
 await act('reveal');await shot('showGoods','180.000');
 await clock('06:14');await act('new-payment');await fill('amount','');await shot('payBlank');await act('amount:50.000');await shot('pay','250.000');await act('save-payment');await shot('paid','250.000');await act('go:w02');await shot('afterPay','••••');await act('go:w08');await shot('history','250.000');
-await clock('06:15');await act('close-private');await act('go:w19');await act('go:w14');await shot('remind');await act('reminder-choice');await shot('draft');await act('keep-reminder-draft');await net();await act('go:w14');await act('reminder-choice');await shot('message','250.000');
+await clock('06:15');await act('close-private');await act('go:w19');await act('go:w14');await act('remind:tu');await shot('remind');await act('reminder-choice');await shot('draft');await act('keep-reminder-draft');await net();await act('go:w14');await act('remind:tu');await act('reminder-choice');await shot('message','250.000');
 await jump('w12');await act('sync');await clock('06:17');await jump('w11');await act('select-operator:hieu');await fill('pin','1234');await act('switch-operator');await act('go:w01');await act('customer:hai');await act('reveal');await shot('choose','Sửa khoản ghi');
 await act('choose-correction');await shot('picker','Chọn khoản cần sửa');
 assert.match(screens.picker.text,/150.000 ₫.*06:10.*Hiếu/)

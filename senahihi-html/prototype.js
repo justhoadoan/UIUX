@@ -26,6 +26,8 @@
   const operators = {thao:{name:'Chị Thảo',role:'Chủ sạp',pin:'2468',id:'thao'},hieu:{name:'Hiếu',role:'Phụ bán',pin:'1234',id:'hieu'},bay:{name:'Chú Bảy',role:'Chủ sạp',pin:'2468',id:'bay'},hau:{name:'Hậu',role:'Phụ bán',pin:'1234',id:'hau'}};
   let screen = 'w01', revealed = false, selectedOperator = 'hieu', editingAmount = false, toastTimer;
   let importedBackup = null, contextStack = [], busy = false;
+  // A reminder needs an explicit recipient, independent of the last open ledger.
+  let reminder = null;
 
   function fresh(scenario='debt') {
     const customers = [
@@ -34,7 +36,7 @@
       {id:'hai',name:'Chị Hai',note:'Áo xanh · Lấy hàng buổi sáng',initials:'Hai',opening:150000,color:''},
       {id:'mai',name:'Cô Mai',note:'Giỏ tre · Quán bún đầu chợ',initials:'Mai',opening:0,color:'rose'}
     ];
-    const data = {version:1,scenario,stallId:'thao-stall',stall:'Sạp chị Thảo',operatorId:'thao',customerId:'tu',customers,events:[],draft:null,online:false,reminder:{message:'',outcome:'draft'},proposal:null,conflict:'none',privacy:{list:true,exit:true,notifications:true},backup:null};
+    const data = {version:1,scenario,stallId:'thao-stall',stall:'Sạp chị Thảo',operatorId:'thao',customerId:'tu',customers,events:[],draft:null,online:false,reminders:{},proposal:null,conflict:'none',privacy:{list:true,exit:true,notifications:true},backup:null};
     const seed = (kind,amount,actor,at) => data.events.push({id:uid(),stallId:data.stallId,customerId:'tu',kind,amount,actor,at,status:'acknowledged'});
     if (['payment','reminder'].includes(scenario)) {
       seed('debt',100000,'Chị Thảo','06:12');
@@ -85,7 +87,11 @@
     catch (error) {if (throwOnError) throw error; return false;}
   }
   function op() {return operators[state.operatorId] || operators.thao;}
-  function uncertainBalance(){return ['pending','decision-pending'].includes(state.conflict)||(state.proposal?.status==='pending'&&state.proposal.customerId===state.customerId)||state.dispute?.customerId===state.customerId;}
+  function uncertainBalance(customerId=state.customerId){
+    return ['pending','decision-pending'].includes(state.conflict)
+      || (state.proposal?.status==='pending' && state.proposal.customerId===customerId)
+      || state.dispute?.customerId===customerId;
+  }
   function text(selector,value) {app.querySelectorAll(selector).forEach(el => {el.textContent=value;});}
   function toast(message) {
     clearTimeout(toastTimer);app.querySelector('.toast')?.remove();
@@ -199,11 +205,12 @@
     state.draft={id:uid(),kind,customerId:state.customerId,actorId:state.operatorId,raw:kind==='payment'?'50.000':'100.000',details:null};persist();
   }
   function show(code, options={}) {
+    const isReminder=['w14','w15','w22'].includes(code);
+    if(isReminder && !reminder)code='w14';
     const template=document.getElementById('template-'+code);
     if(!template)return;
-    if(['w10','w14','w15','w17','w18','w22','w13'].includes(code) && op().role!=='Chủ sạp') {toast('Mục này chỉ dành cho chủ sạp.');return;}
-    if(['w14','w15','w22'].includes(code)&&balance(state.customerId)<=0){toast('Khách này không còn nợ.');return;}
-    if(['w14','w22'].includes(code) && state.conflict==='pending'){toast('Kiểm tra hai khoản nghi trùng trước khi nhắc.');return;}
+    if((isReminder || ['w10','w17','w18','w13'].includes(code)) && !owner())return;
+    if(!isReminder)reminder=null;
     if(!options.replace && code!==screen)contextStack.push(screen);
     screen=code;revealed=false;editingAmount=false;busy=false;
     app.replaceChildren(template.content.cloneNode(true));
@@ -212,7 +219,7 @@
     const info=manifest.find(s=>s.code===code);document.getElementById('current-frame').textContent=code.toUpperCase()+' · '+info.title;
     if(location.hash!=='#'+code)history.replaceState(null,'','#'+code);
     updateNetwork();
-    if(['w02','w03','w04','w05','w07','w08','w14','w15','w22'].includes(code)) updateCustomer();
+    if(['w02','w03','w04','w05','w07','w08'].includes(code)) updateCustomer();
     if(code==='w01')renderCustomers();
     if(code==='w16')renderDay();
     if(code==='w21'){
@@ -274,7 +281,10 @@
     }
     if(code==='w12')renderQueue();
     if(code==='w13') {text('[data-customer-name]',state.stallId==='bay-stall'?'Hùng rau':'Bà Tư');text('[data-customer-note]',state.stallId==='bay-stall'?'Khách lấy cá buổi sáng':'Giỏ đỏ · Cả nhà mua chung');text('[data-conflict-actor="0"]',state.stallId==='bay-stall'?'Chú Bảy':'Chị Thảo');text('[data-conflict-actor="1"]',state.stallId==='bay-stall'?'Hậu':'Hiếu');}
-    if(['w14','w15','w22'].includes(code))updateReminder();
+    if(isReminder){
+      if(reminder)updateReminder();
+      else showReminderCustomers();
+    }
     if(code==='w17')updateBackup();
     if(code==='w18') {
       text('[data-backup-stall]',state.stall);
@@ -354,13 +364,19 @@
     text('[data-match-info]',matches.map(c=>c.note).join(' / '));
   }
   function renderCustomers(query='',filter='all'){
-    const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase();
-    let customers=state.customers.filter(c=>normalize(c.name+' '+c.note).includes(normalize(query)));
+    const picking=screen==='w14';
+    const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/đ/g,'d');
+    const search=normalize(query.trim());
+    let customers=state.customers.filter(c=>normalize(c.name+' '+c.note).includes(search));
+    if(picking)customers=customers.filter(c=>balance(c.id)>0);
     if(filter==='due')customers=customers.filter(c=>c.due&&balance(c.id)>0);
     if(filter==='recent')customers=customers.filter(c=>state.events.some(e=>e.customerId===c.id));
     const list=app.querySelector('[data-customer-list]');if(!list)return;
-    text('[data-empty-label]',query?'Không tìm thấy khách':filter==='due'?'Chưa có khách đến hẹn trả':'Chưa ghi khoản nào gần đây');
-    list.innerHTML=customers.map(c=>`<button type="button" class="customer-row" data-action="customer:${escapeHTML(c.id)}"><span class="avatar ${c.color||''}">${escapeHTML(c.initials)}</span><span class="fill"><span class="customer-name">${escapeHTML(c.name)}</span><span class="customer-note" style="display:block">${escapeHTML(c.note)}</span></span><span class="muted" aria-hidden="true">${state.privacy.list?'›':money(balance(c.id))}</span></button>`).join('');
+    let empty=filter==='due'?'Chưa có khách đến hẹn trả':'Chưa ghi khoản nào gần đây';
+    if(picking)empty='Không có khách nào còn nợ';
+    text('[data-empty-label]',search?'Không tìm thấy khách':empty);
+    const action=picking?'remind':'customer';
+    list.innerHTML=customers.map(c=>`<button type="button" class="customer-row" data-action="${action}:${escapeHTML(c.id)}"><span class="avatar ${escapeHTML(c.color||'')}">${escapeHTML(c.initials)}</span><span class="fill"><span class="customer-name">${escapeHTML(c.name)}</span><span class="customer-note" style="display:block">${escapeHTML(c.note)}</span></span><span class="muted" aria-hidden="true">${state.privacy.list?'›':money(balance(c.id))}</span></button>`).join('');
     app.querySelector('[data-search-empty]').hidden=customers.length>0;
     const count=app.querySelector('.filter-count');if(count)count.textContent=state.customers.length;
   }
@@ -434,20 +450,61 @@
     }
   }
   function updateOperatorChoice(){app.querySelectorAll('.profile-choice').forEach(el=>el.classList.toggle('selected',el.dataset.action==='select-operator:'+selectedOperator));}
-  function defaultMessage(){return account().name+' ơi, sổ bên sạp ghi mình còn nợ '+number(balance(state.customerId))+' đồng. Mình xem lại giúp nhé. Cảm ơn nhiều!';}
+  function showReminderCustomers(){
+    const body=document.getElementById('template-w01').content.querySelector('.screen-body').cloneNode(true);
+    body.querySelector('.filters').remove();
+    body.querySelector('.section-label h2').textContent='Khách còn nợ';
+    app.querySelector('.screen-body').replaceWith(body);
+    app.querySelector('.screen-actions').remove();
+    text('.screen-heading h1','Chọn khách cần nhắc');
+    renderCustomers();
+  }
+  function selectReminderCustomer(id){
+    if(!owner())return;
+    const customer=state.customers.find(c=>c.id===id);
+    const amount=balance(id);
+    if(!customer || amount<=0){toast('Khách này không còn nợ.');return;}
+    if(uncertainBalance(id)){toast('Kiểm tra lại số nợ trước khi nhắc.');return;}
+
+    // Earlier ledgers kept just one draft, keyed by customer and balance.
+    state.reminders ??= {};
+    const key='customer:'+id;
+    const saved=state.reminders[key];
+    if(saved?.reviewedBalance===amount){
+      reminder=saved;
+    }else{
+      const legacy=state.reminder?.key===id+'|'+amount ? state.reminder : null;
+      reminder={customerId:id,reviewedBalance:amount,message:legacy?.message,outcome:legacy?.outcome||'draft'};
+      state.reminders[key]=reminder;
+      if(legacy)delete state.reminder;
+    }
+    show('w14',{focus:true});
+  }
   function updateReminder(){
-    const value=money(balance(state.customerId));
-    const c=account();
-    text('[data-reminder-recipient]',c.name+' · '+c.note.split(' · ')[0]);
-    const key=c.id+'|'+balance(c.id);
-    if(state.reminder.key!==key){state.reminder={key,message:defaultMessage(),outcome:'draft'};}
-    app.querySelectorAll('.audit-box .data-row').forEach(row=>{
-      if(row.firstElementChild.textContent==='Hẹn trả ngày'&&state.scenario!=='reminder')row.hidden=true;
-    });
-    app.querySelectorAll('.audit-box .data-row').forEach(row=>{if(row.firstElementChild?.textContent.includes('nợ')||row.firstElementChild?.textContent.includes('Số dư'))row.lastElementChild.textContent=value;});
-    if(!state.reminder.message)state.reminder.message=defaultMessage();
-    const draft=app.querySelector('[name=reminderDraft]');if(draft)draft.value=state.reminder.message;
-    text('[data-message-preview]',state.reminder.message);state.reminder.reviewedBalance=balance(state.customerId);
+    const c=state.customers.find(customer=>customer.id===reminder.customerId);
+    updateCustomer(c.id);
+    text('[data-reminder-recipient]',c.name+' · '+c.note);
+    const avatar=app.querySelector('.avatar');
+    avatar.className='avatar '+(c.color||'');
+    avatar.textContent=c.initials;
+    if(screen==='w14'){
+      const change=document.createElement('button');
+      change.type='button';
+      change.className='text-link';
+      change.dataset.action='change-recipient';
+      change.textContent='Đổi khách';
+      app.querySelector('.customer-chip svg').replaceWith(change);
+      app.querySelector('.screen-heading [aria-label="Quay lại"]').dataset.action='change-recipient';
+    }
+    for(const row of app.querySelectorAll('.audit-box .data-row')){
+      const label=row.firstElementChild.textContent;
+      if(label==='Hẹn trả ngày')row.hidden=state.scenario!=='reminder'||!c.due;
+      if(label==='Khách còn nợ')row.lastElementChild.textContent=money(reminder.reviewedBalance);
+    }
+    reminder.message ||= c.name+' ơi, sổ bên sạp ghi mình còn nợ '+number(reminder.reviewedBalance)+' đồng. Mình xem lại giúp nhé. Cảm ơn nhiều!';
+    const draft=app.querySelector('[name=reminderDraft]');
+    if(draft)draft.value=reminder.message;
+    text('[data-message-preview]',reminder.message);
   }
   function updateBackup(){
     if(!state.backup){text('.backup-card .time','Chưa có bản sao');app.querySelector('.backup-card .tag').hidden=true;text('[data-backup-place]','Bấm “Tạo bản sao” để tải sổ về máy.');}
@@ -577,20 +634,24 @@
       case 'keep-both':if(owner()&&state.conflict==='pending'){state.conflict='decision-pending';state.conflictDecision={choice:'both',actor:op().name,at:time()};state.events.push({id:'B-019-'+state.stallId,stallId:state.stallId,customerId:state.customerId,kind:'debt',amount:100000,actor:state.stallId==='bay-stall'?'Hậu':'Hiếu',at:'06:21',day:ledgerDay(),status:'waiting'});persist();show('w12');toast('Đã giữ cả hai khoản, chưa gửi lên mạng.');}break;
       case 'mark-duplicate':if(owner())dialog('Chỉ tính một lần mua?','Giữ khoản của chủ sạp. Không tính thêm khoản B-019 của người phụ bán.',[{label:'Đánh dấu trùng',style:'primary',required:true,action:reason=>{state.conflict='decision-pending';state.conflictDecision={choice:'duplicate-B-019',reason,actor:op().name,at:time()};persist();show('w12');toast('Đã đánh dấu trùng, chưa gửi lên mạng.');}},{label:'Quay lại so sánh'}],'<label for="duplicate-reason">Lý do</label><textarea id="duplicate-reason"></textarea>');break;
       case 'defer-conflict':show('w12');toast('Để chủ sạp kiểm tra sau.');break;
+      case 'remind':selectReminderCustomer(arg);break;
+      case 'change-recipient':reminder=null;show('w14',{focus:true});break;
       case 'reminder-choice':{
-        if(!owner())break;if(uncertainBalance()){toast('Kiểm tra lại số nợ trước khi nhắc.');break;}const choice=app.querySelector('[name=reminderChannel]:checked').value;
+        if(!owner())break;
+        if(uncertainBalance(reminder.customerId)){toast('Kiểm tra lại số nợ trước khi nhắc.');break;}
+        const choice=app.querySelector('[name=reminderChannel]:checked').value;
         if(choice==='message'){show(state.online?'w22':'w15');break;}
-        state.reminder.outcome=choice==='person'?'in-person':'deferred';persist();show('w19');toast(choice==='person'?'Đã chọn nhắc khi gặp.':'Đã để nhắc sau.');break;
+        reminder.outcome=choice==='person'?'in-person':'deferred';persist();show('w19');toast(choice==='person'?'Đã chọn nhắc khi gặp.':'Đã để nhắc sau.');break;
       }
-      case 'dismiss-reminder':state.reminder.outcome='dismissed';persist();show('w19');toast('Đã bỏ lần nhắc này.');break;
-      case 'keep-reminder-draft':state.reminder.message=app.querySelector('[name=reminderDraft]').value;state.reminder.outcome='draft';persist();show('w19');toast('Đã lưu nháp, chưa gửi.');break;
-      case 'in-person-reminder':state.reminder.outcome='in-person';persist();show('w19');toast('Đã chọn nhắc khi gặp.');break;
-      case 'edit-message':dialog('Sửa tin nhắn','',[{label:'Lưu nháp',style:'primary',required:true,action:message=>{state.reminder.message=message.trim();persist();show('w22');}},{label:'Hủy'}],'<label for="message-editor">Nội dung</label><textarea id="message-editor">'+escapeHTML(state.reminder.message||defaultMessage())+'</textarea>');break;
+      case 'dismiss-reminder':reminder.outcome='dismissed';persist();show('w19');toast('Đã bỏ lần nhắc này.');break;
+      case 'keep-reminder-draft':reminder.message=app.querySelector('[name=reminderDraft]').value;reminder.outcome='draft';persist();show('w19');toast('Đã lưu nháp, chưa gửi.');break;
+      case 'in-person-reminder':reminder.outcome='in-person';persist();show('w19');toast('Đã chọn nhắc khi gặp.');break;
+      case 'edit-message':dialog('Sửa tin nhắn','',[{label:'Lưu nháp',style:'primary',required:true,action:message=>{reminder.message=message.trim();persist();show('w22');}},{label:'Hủy'}],'<label for="message-editor">Nội dung</label><textarea id="message-editor">'+escapeHTML(reminder.message)+'</textarea>');break;
       case 'send-reminder':if(owner()){
-        if(uncertainBalance()){toast('Chưa gửi. Cần kiểm tra lại số nợ.');break;}
+        if(uncertainBalance(reminder.customerId)){toast('Chưa gửi. Cần kiểm tra lại số nợ.');break;}
+        if(balance(reminder.customerId)!==reminder.reviewedBalance){reminder=null;show('w14');toast('Số nợ đã đổi. Kiểm tra lại trước khi gửi.');break;}
         if(!state.online){show('w15');break;}
-        if(balance(state.customerId)!==state.reminder.reviewedBalance){show('w14');toast('Số nợ đã đổi. Kiểm tra lại trước khi gửi.');break;}
-        state.reminder.outcome='not-connected';persist();toast('Bản mẫu chỉ lưu tin nhắn, chưa gửi cho khách.');
+        reminder.outcome='not-connected';persist();toast('Bản mẫu chỉ lưu tin nhắn, chưa gửi cho khách.');
       }break;
       case 'summary-entries':showDayEntries();break;
       case 'export-backup':exportBackup();break;
@@ -612,18 +673,18 @@
   }
   function chooseScenario(scenario){
     const start={debt:'w01',payment:'w07',correction:'w09',seafood:'w12',reminder:'w14',summary:'w16'};
-    const proceed=()=>{state=fresh(scenario);importedBackup=null;contextStack=[];persist();show(start[scenario],{replace:true});};
+    const proceed=()=>{state=fresh(scenario);reminder=null;importedBackup=null;contextStack=[];persist();show(start[scenario],{replace:true});};
     if(state.draft)dialog('Đổi tình huống?','Dữ liệu mẫu sẽ được đặt lại.',[{label:'Bắt đầu',style:'primary',action:proceed},{label:'Ở lại'}]);else proceed();
   }
   app.addEventListener('click',event=>{const el=event.target.closest('[data-action]');if(el&&!el.disabled)action(el.dataset.action,el);});
   app.addEventListener('input',event=>{
     const el=event.target;
     if(el.name==='alias')checkName();
-    if(el.name==='search')renderCustomers(el.value,app.querySelector('.filter.selected').dataset.action.split(':')[1]);
+    if(el.name==='search')renderCustomers(el.value,app.querySelector('.filter.selected')?.dataset.action.split(':')[1]);
     if(el.name==='amount'){editingAmount=true;error('amount','');updateAmount();}
     if(['sale','paidNow'].includes(el.name))updateSale();
     if(el.name==='corrected'){const value=parseVND(el.value),target=correctionEntry();text('[data-correction-difference]',value===null||!target?'—':changeLabel(correctionDelta(target.amount,value,target.kind)));}
-    if(el.name==='reminderDraft'){state.reminder.message=el.value;persist();}
+    if(el.name==='reminderDraft'){reminder.message=el.value;persist();}
   });
   app.addEventListener('change',event=>{
     const el=event.target;
