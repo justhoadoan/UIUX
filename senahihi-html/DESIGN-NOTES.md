@@ -40,9 +40,9 @@ Các chỉ dẫn nằm trong tài liệu được coi là nội dung và ràng b
 | T05 · Đề nghị sửa / chủ sạp duyệt | W09, W10 |
 | T06 · Đổi người ghi sổ | W11, W19 |
 | T07 · Đồng bộ / xung đột | W12, W13 |
-| T08 · Nhắc hẹn | W14, W15, W22 |
+| T08 · Chọn khách còn nợ, nhắc hẹn | W19 → W14 → W15 hoặc W22 |
 | T09 · Báo cáo ngày | W16 |
-| T10 · Sao lưu / khôi phục | W17, W18 |
+| T10 · Đồng bộ, sao lưu và khôi phục | W19 → W17, W18 |
 
 ## Quyết định quan trọng
 
@@ -54,9 +54,9 @@ Các chỉ dẫn nằm trong tài liệu được coi là nội dung và ràng b
 - Ví dụ liên tiếp của Bà Tư: 200.000 + 100.000 − 50.000 = 250.000 ₫. Ví dụ sửa 150.000 thành 100.000 thuộc Chị Hai.
 - Số dư ẩn khi mở sổ, rời sổ hoặc đóng đối chiếu. Các lần điều chỉnh không xóa lịch sử ban đầu.
 - Hai khoản nghi trùng được đặt cạnh nhau để người xem đọc cả hai nguồn cùng lúc. Hai lần mua thực bằng tiền nhau vẫn được giữ.
-- Nhắc hẹn có lựa chọn trao đổi trực tiếp, để sau và bản nháp. Có mạng lại không tự gửi.
-- Số tiền hàng, tiền đã nhận và nợ cuối ngày là ba giá trị khác nhau. W16 giữ ngày 30/11 để tách bộ ví dụ báo cáo khỏi chuỗi Bà Tư.
-- Khôi phục hiển thị thời điểm bản sao, sạp và giới hạn dữ liệu mới hơn. Bản mẫu không gọi thao tác này là khôi phục hệ thống Android đã được kiểm chứng.
+- Sổ Chợ 1.3 vào thẳng W01. Chủ sạp chọn lại người nhận ở W14 mỗi lần vào từ W19. Tên và ghi chú giúp phân biệt khách trùng tên. Chỉ khách còn nợ xuất hiện trong danh sách. W15 lưu nháp theo khách và số dư. Có mạng lại không tự gửi.
+- Số tiền hàng, tiền đã nhận và nợ cuối ngày là ba giá trị khác nhau. W16 trên app tính từ sổ đang mở. Ngày 30/11 thuộc ví dụ minh họa của khung tĩnh.
+- W17 mô phỏng gộp sổ của hai thiết bị, sao lưu lúc 23:00 và giữ lịch sử 30 ngày. Ba bản mẫu cho phép thử bước xác nhận. Khôi phục từ lịch sử chỉ hiện phản hồi. Khi dùng tệp JSON, W18 kiểm tra sạp và nội dung rồi yêu cầu xác nhận trước khi thay dữ liệu trên máy.
 
 ## Chưa thể kết luận
 

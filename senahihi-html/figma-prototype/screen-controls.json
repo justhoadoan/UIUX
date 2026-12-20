@@ -1145,7 +1145,7 @@
   },
   {
     "code": "w17",
-    "title": "Sao lưu sổ",
+    "title": "Đồng bộ và sao lưu",
     "width": 390,
     "height": 844,
     "controls": [
@@ -1159,7 +1159,7 @@
       },
       {
         "action": "go:w12",
-        "label": "Không có mạng",
+        "label": "Sổ đã cập nhật",
         "x": 0,
         "y": 92.8,
         "width": 390,
@@ -1176,26 +1176,58 @@
       {
         "action": "go:w20",
         "label": "Cài đặt riêng tư",
+        "x": 330,
+        "y": 137.59,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "action": "sync-now",
+        "label": "Đồng bộ ngay",
+        "x": 36,
+        "y": 315.59,
+        "width": 318,
+        "height": 46
+      },
+      {
+        "action": "backup-setting:auto",
+        "label": "Tự động đồng bộ",
+        "x": 318,
+        "y": 398.78,
+        "width": 52,
+        "height": 44
+      },
+      {
+        "action": "backup-setting:daily",
+        "label": "Sao lưu hằng ngày",
+        "x": 318,
+        "y": 474.17,
+        "width": 52,
+        "height": 44
+      },
+      {
+        "action": "backup-history",
+        "label": "Lịch sử sao lưuGần nhất lúc 23:00 hôm qua",
         "x": 20,
-        "y": 541.59,
+        "y": 534.38,
         "width": 350,
-        "height": 64
+        "height": 72
       },
       {
         "action": "export-backup",
-        "label": "Tạo bản sao",
+        "label": "Tải bản sao về máyGồm khách, giao dịch và lịch sử sửa",
         "x": 20,
-        "y": 712,
+        "y": 645.13,
         "width": 350,
-        "height": 52
+        "height": 72
       },
       {
         "action": "go:w18",
-        "label": "Lấy lại sổ từ bản sao",
+        "label": "Khôi phục từ tệp JSON",
         "x": 20,
-        "y": 772,
+        "y": 717.13,
         "width": 350,
-        "height": 52
+        "height": 56
       }
     ]
   },
@@ -1303,7 +1335,7 @@
       },
       {
         "action": "go:w17",
-        "label": "Sao lưu và lấy lại sổ",
+        "label": "Đồng bộ và sao lưu",
         "x": 20,
         "y": 522.59,
         "width": 350,

@@ -1,0 +1,49 @@
+.shared-ledger {
+  padding: 16px;
+  margin-bottom: 6px;
+  background: var(--green);
+  border-radius: 18px;
+  color: white;
+}
+.shared-ledger .between {font-size: 14px; color: #dcf4ee}
+.shared-ledger .between > span {
+  border: 1px solid #ffffff52;
+  border-radius: 20px;
+  padding: 3px 9px;
+  font-size: 12px;
+}
+.shared-ledger [data-cloud-status] {
+  font-size: 24px;
+  margin: 12px 0 3px;
+  letter-spacing: -.6px;
+}
+.shared-ledger p {font-size: 14px; color: #dcf4ee}
+.shared-ledger .btn {width: 100%; min-height: 46px; padding: 9px; margin-top: 16px}
+.shared-ledger .btn:disabled {opacity: .85}
+@media (prefers-reduced-motion: no-preference) {
+  .shared-ledger .btn:disabled svg {animation: sync-spin 1s linear infinite}
+  @keyframes sync-spin {to {transform: rotate(1turn)}}
+}
+[data-screen=w17] .customer-note {display: block; font-weight: 400}
+[data-screen=w17] .setting-row,
+[data-screen=w17] .menu-row {padding-block: 12px; min-height: 56px; font-weight: 500}
+[data-screen=w17] .setting-row p {font-size: 14px; font-weight: 400}
+[data-screen=w17] .section-label {margin: 20px 0 0}
+[data-screen=w17] .section-label :is(h2,h4) {font-size: 15px; color: var(--muted)}
+[data-screen=w17] .dialog-backdrop {grid-template-rows: minmax(0, 1fr)}
+[data-screen=w17] .toast {pointer-events: none}
+@media (max-height: 750px), (max-width: 355px) {
+  .shared-ledger {padding: 12px}
+  .shared-ledger .between {font-size: 13px}
+  .shared-ledger [data-cloud-status] {margin-top: 8px; font-size: 22px}
+  .shared-ledger .btn {margin-top: 10px}
+  [data-screen=w17] .setting-row,
+  [data-screen=w17] .menu-row {padding-block: 8px; min-height: 48px}
+  [data-screen=w17] .section-label {margin-top: 12px}
+}
+@media (max-height: 680px) {
+  [data-screen=w17] .setting-row,
+  [data-screen=w17] .menu-row {padding-block: 5px; min-height: 44px}
+  [data-screen=w17] .setting-row p {margin-top: 0}
+  .shared-ledger {margin-bottom: 0}
+}

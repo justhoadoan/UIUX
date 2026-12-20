@@ -1,0 +1,11 @@
+.gradle/
+**/build/
+dist/*
+!dist/SoCho-Demo.apk
+!dist/SoCho-Demo.html
+base/*.apk
+local.properties
+.idea/
+*.iml
+*.jks
+*.keystore

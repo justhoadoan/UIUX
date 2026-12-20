@@ -81,7 +81,7 @@ function visibleText(frame){const out=[];function walk(n,ox,oy,clip){const r={x:
  assert([...legacy.nodes.values()].every(n=>typeof n.name==='string'));
  console.log('PASS: legacy SVG name objects reproduce the reported input and are safely normalized before the Figma setter');
  const fail=fixture(10),oldFlows=JSON.stringify(fail.page.flowStartingPoints);await assert.rejects(rebuildSenaHiHi(fail.api,config,scenes),/native wiring interrupted/);assert.equal(fail.page.children.length,2);assert.equal(JSON.stringify(fail.page.flowStartingPoints),oldFlows);
- const pending=fail.page.selection[0].parent;assert.equal(pending.getPluginData('socho-rendered-native-v3-2'),'rendered');assert.equal(pending.children.length,22);
+ const pending=fail.page.selection[0].parent;assert.equal(pending.getPluginData('socho-rendered-native-v3-3'),'rendered');assert.equal(pending.children.length,22);
  const partialSvg=fail.parsedSvg;const resumed=await rebuildSenaHiHi(fail.api,config,[],{onlyWire:true});
  assert.equal(resumed.sectionId,pending.id);assert.equal(resumed.links,LINK_COUNT);assert.equal(fail.parsedSvg,partialSvg,'resume must not rebuild the UI');
  assert.equal(pending.children.reduce((count,frame)=>count+frame.children.filter(n=>n.getPluginData('senahihi-link')).length,0),LINK_COUNT,'resume must not duplicate hotspots');

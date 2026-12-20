@@ -1,3 +1,13 @@
+# Sổ Chợ 1.3 (Final-5)
+
+Bộ thuyết trình gồm [5 slide](SoCho-UIUX/Final-5/SoCho-5.pdf), [kịch bản 7 phút](SoCho-UIUX/Final-5/SoCho-Script.pdf) và [video 90 giây](SoCho-UIUX/Final-5/SoCho-Demo.mp4) quay từ bản demo trước. Tải [trọn bộ Final-5](SoCho-UIUX/Final-5/SoCho-7min.zip) để trình chiếu.
+
+Chạy trực tiếp bằng [APK Android 1.3](../android-demo/dist/SoCho-Demo.apk) hoặc mở [prototype.html](SoCho-UIUX/Final-5/prototype.html) trong trình duyệt. Cả hai mở thẳng vào một sổ đã có dữ liệu. Khi cần đặt lại sổ để diễn lại tình huống, vào **Thêm → Dữ liệu mẫu**.
+
+- **Nhắc khách trả nợ** trong mục **Thêm**. Chủ sạp tìm hoặc chọn khách còn nợ (W14), có thể **Đổi khách**, xem trước tin nhắn (W22) hoặc lưu nháp riêng cho khách đó khi ngoại tuyến (W15).
+- **Đồng bộ và sao lưu** trong mục **Thêm** (W17). Bản demo mô phỏng đồng bộ hai thiết bị, tự động đồng bộ khi có mạng và sao lưu hằng ngày lúc 23:00 với thời hạn lưu 30 ngày. Lịch sử có ba bản mẫu để thử khôi phục.
+- **Tệp JSON trên máy**. Chọn **Tải bản sao về máy** để xuất sổ, rồi **Khôi phục từ tệp JSON** (W18) để nhập lại tệp. Bản demo mô phỏng mã PIN, đồng bộ máy chủ và gửi tin nhắn.
+
 # EnglishConnect — Topic Identification
 
 Bộ **1 trang bìa + 3 slide nội dung tiếng Anh** (4 trang PDF), khổ **16:9**, dùng đúng theme **HUST red** từ

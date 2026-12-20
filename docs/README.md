@@ -1,4 +1,19 @@
-# Sổ chợ - SenaHiHi
+# Sổ Chợ - SenaHiHi
+
+## Trải nghiệm Sổ Chợ 1.3
+
+- [Tải APK Android](https://github.com/justhoadoan/UIUX/raw/refs/heads/main/android-demo/dist/SoCho-Demo.apk)
+- [Tải HTML để mở trong trình duyệt ngoại tuyến](https://github.com/justhoadoan/UIUX/raw/refs/heads/main/android-demo/dist/SoCho-Demo.html)
+- [Hướng dẫn cài và dùng bản demo](../android-demo/)
+
+Bản 1.3 mở thẳng vào sổ của chị Thảo. Để thử lại từ đầu, vào **Thêm → Dữ liệu mẫu → Nạp lại sổ ban đầu**. Cùng menu đó có mục **Giả lập mất mạng**.
+
+| Luồng | Thao tác trên bản 1.3 |
+|---|---|
+| Nhắc nợ (UF08 / J08) | Vào **Thêm → Nhắc khách trả nợ**, tìm và chọn khách còn nợ để mở W14. Dùng **Đổi khách** để chọn lại. Khi có mạng mô phỏng, xem trước nội dung ở W22. Khi ngoại tuyến, lưu bản nháp riêng cho khách ở W15. |
+| Đồng bộ và phục hồi (UF07, UF10 / J07, J10) | Vào **Thêm → Đồng bộ và sao lưu** (W17) để thử đồng bộ hai máy, xem lịch 23:00 hằng ngày, thời hạn giữ 30 ngày và ba bản sao mẫu. Để chuyển sổ bằng tệp JSON, dùng **Tải bản sao về máy**, sau đó dùng **Khôi phục từ tệp JSON** (W18) ở máy nhận. |
+
+Ứng dụng lưu sổ và đọc, ghi JSON trên thiết bị. Gửi tin nhắn, đồng bộ qua máy chủ, sao lưu theo lịch và khôi phục từ lịch sử đều là mô phỏng. Kết quả kiểm tra trên trình duyệt và máy ảo Android 15 có trong [báo cáo Evaluation](03-evaluation/Evaluation.pdf).
 
 ## Bài nộp
 
@@ -22,7 +37,7 @@
 
 [Thư mục Final-5](../slides/SoCho-UIUX/Final-5/) gồm slide, lời thoại, video demo và bản HTML.
 
-## Đối chiếu với prototype v3.2
+## Đối chiếu yêu cầu ghi chi tiết hàng
 
 Ngày 18/12/2026, prototype bổ sung cách xem lại tên hàng và số lượng đã lưu ở W05, W02, W08 và W16. Chi tiết vẫn là tùy chọn khi ghi ở W04. Cách tính nợ, các tác vụ và điều hướng chính giữ nguyên.
 
@@ -33,4 +48,4 @@ Ngày 18/12/2026, prototype bổ sung cách xem lại tên hàng và số lượ
 | D2 Q6.1, FR-07, US-11, T09 / UF09 / J09 | Mở danh sách giao dịch gốc trong ngày để đối chiếu số liệu; hiển thị chi tiết nếu từng khoản có ghi. |
 | Evaluation, U02/U04/U09 | Trong lần đánh giá tiếp theo, thử ghi chi tiết, tìm lại đúng hàng và giải thích giao dịch. Đo nhánh ghi chi tiết riêng với phép thử thời gian ghi nhanh U02. Thử cả khoản trả nợ. |
 
-Wireframe (hình 1, 3, 5, 9), báo cáo Evaluation (mục Prototype v3.2 follow-up), slide 4–5 và lời thoại đã được cập nhật theo prototype v3.2. Storyboard vẫn minh họa các tình huống ban đầu. Video ghi lại luồng của phiên bản trước. Khi trình bày chức năng xem chi tiết hàng, dùng [prototype v3.2](../senahihi-html/prototype.html) và [bộ màn hình cập nhật](../senahihi-html/figma-all.html). Kết quả kiểm tra hồi quy của prototype được ghi trong [QA](../senahihi-html/QA.md). Các phép thử người dùng và đánh giá sản phẩm hoàn chỉnh trong Evaluation vẫn chờ thực hiện.
+Khi trình bày chức năng xem chi tiết hàng, dùng [prototype 1.3](../senahihi-html/prototype.html) và [bộ màn hình](../senahihi-html/figma-all.html). Evaluation có mục **Prototype v3.2 follow-up** ghi lần kiểm tra ban đầu của chức năng này. [Nhật ký QA](../senahihi-html/QA.md) lưu chi tiết kiểm tra hồi quy. Storyboard, hành trình và luồng người dùng mô tả thiết kế theo yêu cầu của đồ án. Các phép thử với người dùng và đánh giá sản phẩm hoàn chỉnh vẫn chờ thực hiện.

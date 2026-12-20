@@ -379,12 +379,48 @@
   },
   {
     "screen": "w17",
-    "action": "export-backup",
-    "label": "Tạo bản sao",
+    "action": "sync-now",
+    "label": "Đồng bộ ngay",
+    "x": 36,
+    "y": 315.59,
+    "width": 318,
+    "height": 46
+  },
+  {
+    "screen": "w17",
+    "action": "backup-setting:auto",
+    "label": "Tự động đồng bộ",
+    "x": 318,
+    "y": 398.78,
+    "width": 52,
+    "height": 44
+  },
+  {
+    "screen": "w17",
+    "action": "backup-setting:daily",
+    "label": "Sao lưu hằng ngày",
+    "x": 318,
+    "y": 474.17,
+    "width": 52,
+    "height": 44
+  },
+  {
+    "screen": "w17",
+    "action": "backup-history",
+    "label": "Lịch sử sao lưuGần nhất lúc 23:00 hôm qua",
     "x": 20,
-    "y": 712,
+    "y": 534.38,
     "width": 350,
-    "height": 52
+    "height": 72
+  },
+  {
+    "screen": "w17",
+    "action": "export-backup",
+    "label": "Tải bản sao về máyGồm khách, giao dịch và lịch sử sửa",
+    "x": 20,
+    "y": 645.13,
+    "width": 350,
+    "height": 72
   },
   {
     "screen": "w18",

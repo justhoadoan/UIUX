@@ -1,10 +1,12 @@
 # Sổ Chợ · Nhóm SenaHiHi
 
-Bản v3.2 gồm 22 màn hình tiếng Việt, mỗi màn có kích thước 390 × 844 px.
+[Bản tương tác Sổ Chợ 1.3](prototype.html) mở thẳng danh sách khách của sạp chị Thảo. Tệp HTML này dùng cùng giao diện và logic với [ứng dụng Android](../android-demo/). Bộ thiết kế gồm 22 khung tiếng Việt, mỗi khung có kích thước 390 × 844 px.
 
 Trong [bản tương tác](prototype.html), nhập tên hàng và số lượng ở W04 rồi lưu. Xem lại trên phiếu W05, trong sổ khách W02, khi đối chiếu W08 hoặc mở **Xem từng khoản hôm nay** ở W16. Khi ẩn tiền trong sổ khách, tên hàng và số lượng vẫn hiện.
 
 ## Phim giới thiệu Sổ Chợ
+
+Phim ghi lại phiên bản trước. Khi trình bày bước chọn khách và màn đồng bộ mới, hãy mở [bản tương tác](prototype.html).
 
 [Mở trình phát](demo-video/index.html) để xem một buổi sáng ở sạp, từ lúc tìm đúng khách đến khi xem số tiền đã thu. Phim dài 90 giây, có nhạc và chú thích tiếng Anh. Tải [bản ngang dùng khi thuyết trình](demo-video/launch/SoCho-Launch-90s-wide.mp4), [bản dọc](demo-video/launch/SoCho-Launch-90s-vertical.mp4) hoặc [bản vuông](demo-video/launch/SoCho-Launch-90s-square.mp4).
 
@@ -21,9 +23,9 @@ Trong [bản tương tác](prototype.html), nhập tên hàng và số lượng 
 | `index.html` | Xem bộ thiết kế theo nhóm nghiệp vụ và các thành phần giao diện. |
 | `figma-all.html` | Bảng 22 màn để xem tổng thể; không Present cả bảng trong khung điện thoại. |
 | `screens/W01.html` … `screens/W22.html` | Nhập từng màn hình riêng. Mỗi tệp chứa sẵn CSS, font và SVG. |
-| `prototype.html` | Bấm thử các tình huống tìm khách, ghi nợ, nhận tiền, duyệt sửa, đổi người và nhắc hẹn. |
-| `NOI-NUT-FIGMA.html` | Chép mã nhỏ để nối tiếp 114 nút trên bộ 22 màn v3.2 đã dựng trong Figma. |
-| `SUA-FIGMA.html` | Chép mã v3.2 chạy trong Scripter để dựng lại nội dung 22 frame Figma và nối 114 nút chuyển màn. |
+| `prototype.html` | Ghi nợ, nhận tiền, nhắc khách và sao lưu trên cùng một sổ. |
+| `NOI-NUT-FIGMA.html` | Chép mã nhỏ để nối tiếp 114 nút trên bộ 22 màn v3.3 đã dựng trong Figma. |
+| `SUA-FIGMA.html` | Chép mã v3.3 chạy trong Scripter để dựng lại nội dung 22 frame Figma và nối 114 nút chuyển màn. |
 | `HUONG-DAN.html` | Hướng dẫn đưa HTML vào công cụ HTML → Figma. |
 | `screen-manifest.json` | Danh sách mã màn hình và liên hệ với task/scenario/flow. |
 | `DESIGN-NOTES.md` | Cơ sở thiết kế và những điểm chưa được tài liệu xác nhận. |
@@ -32,7 +34,7 @@ Trong [bản tương tác](prototype.html), nhập tên hàng và số lượng 
 Mở trực tiếp các tệp HTML trong Chrome được. Nếu công cụ nhập Figma yêu cầu URL hoặc tiện ích trình duyệt cần một trang được phục vụ qua HTTP:
 
 ```bash
-cd "/home/gyga/Project/Personal/UI UX/senahihi-html"
+cd senahihi-html
 python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
@@ -42,18 +44,18 @@ Truy cập `http://127.0.0.1:4173/figma-all.html` hoặc `http://127.0.0.1:4173/
 
 1. Mở [SUA-FIGMA.html](SUA-FIGMA.html), chọn **Sao chép mã nhập Figma**.
 2. Trong Figma, mở trang muốn nhập và chạy Scripter. Dán thay toàn bộ mã cũ rồi bấm **Run**.
-3. Khi mã chọn W01, đóng Scripter rồi bấm **Present**. Lần đầu, mã tạo section **Sổ Chợ · 22 màn · v3.2** và giữ bản cũ. Nếu chạy lại trên cùng trang, mã nhận diện v3.2 và có thể nối tiếp khi bị gián đoạn.
+3. Khi mã chọn W01, đóng Scripter rồi bấm **Present**. Lần đầu, mã tạo section **Sổ Chợ · 22 màn · v3.3** và giữ bản cũ. Nếu chạy lại trên cùng trang, mã nhận diện v3.3 và có thể nối tiếp khi bị gián đoạn.
 
 Mã đã qua kiểm tra bằng mô phỏng API. Bản Figma có 114 liên kết chuyển màn và dữ liệu cố định. Mở [prototype.html](prototype.html) để nhập số, tính tiền, thử tìm kiếm hoặc lưu. Các tệp HTML trong thư mục screens dùng khi cần nhập từng màn riêng.
 
-## Bản bấm thử
+## Thử trên sổ ban đầu
 
-- Chọn tình huống ở bên trái trên desktop. Mỗi tình huống đặt lại bộ dữ liệu hư cấu tương ứng.
-- Chủ sạp dùng PIN thử `2468`; Hiếu hoặc Hậu dùng PIN thử `1234`. Đây là mô phỏng giao diện, không phải cơ chế xác thực.
-- Các khoản ghi được lưu bằng localStorage của trình duyệt. Không dùng bản mẫu làm sổ nợ thực tế.
-- Công tắc mạng chỉ mô phỏng trạng thái. Không có máy chủ đồng bộ hoặc dịch vụ gửi tin nhắn. Nút gửi báo rõ khi chưa có kênh gửi.
-- Có thể tạo tệp JSON của dữ liệu mẫu và chọn lại để thử luồng khôi phục trên trình duyệt.
-- Chọn tình huống 06 để xem ví dụ ngày 30/11. Sạp bán 400.000 ₫, thu 180.000 ₫ và khách còn nợ tổng cộng 320.000 ₫. Trong các tình huống khác, mục Hôm nay tính theo sổ đang mở. Nếu thiếu chi tiết bán hàng, ứng dụng ghi “Chưa đủ số liệu” ở các tổng chưa tính được.
+1. Tìm “Giỏ đỏ” để mở đúng sổ Bà Tư. Chọn **Hiện** để kiểm tra số dư 250.000 ₫. Mục **Hôm nay** tính từ giao dịch trong sổ đang mở.
+2. Vào **Thêm → Nhắc khách trả nợ**. Tìm “áo xanh”, chọn Chị Hai và kiểm tra 150.000 ₫. Dùng **Đổi khách** để chọn lại. Chọn **Soạn tin nhắn → Tiếp tục** để xem trước. Khi mất mạng, có thể lưu nháp riêng cho từng khách.
+3. Vào **Thêm → Đồng bộ và sao lưu**. Thử công tắc tự đồng bộ, lịch 23:00 và ba bản gần nhất trong lịch sử 30 ngày. Việc gộp sổ, khôi phục từ lịch sử và gửi tin đều được mô phỏng.
+4. Để lưu và chuyển dữ liệu thật của bản mẫu, chọn **Tải bản sao về máy** rồi **Khôi phục từ tệp JSON**. Bản HTML lưu riêng trong trình duyệt, bản Android lưu riêng trên thiết bị.
+
+**Thêm → Dữ liệu mẫu** cho phép giả lập mất mạng, nạp lại sổ ban đầu hoặc thử xử lý khoản trùng. Nạp lại thay dữ liệu đang có sau khi xác nhận. PIN thử của chủ sạp là `2468`, của người phụ bán là `1234`.
 
 ## Chỉnh và dựng lại
 

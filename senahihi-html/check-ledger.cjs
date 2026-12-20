@@ -18,6 +18,21 @@ const assert=require('node:assert/strict'),path=require('node:path'),{pathToFile
  await load('prototype.html');
  const el=s=>page.locator('#app '+s),click=a=>el('[data-action="'+a+'"]').first().click(),fill=(k,v)=>el('[name='+k+']').fill(v),get=sel=>el(sel).first().innerText(),scenario=name=>page.locator('[data-scenario="'+name+'"]').evaluate(e=>e.click());
  const total=(key,n)=>get('[data-total='+key+']').then(actual=>assert.equal(actual,n,key));
+ assert.equal(await page.locator('[data-scenario]:visible').count(),0);
+ await click('go:w19');
+ await click('go:w14');
+ assert.deepEqual(await el('.customer-name').allTextContents(),['Bà Tư','Chị Hai']);
+ await click('remind:tu');
+ await click('reminder-choice');
+ assert.match(await get('[data-message-preview]'),/Bà Tư.*250\.000/);
+ await click('go:w14');
+ await click('change-recipient');
+ await click('remind:hai');
+ await click('reminder-choice');
+ assert.match(await get('[data-message-preview]'),/Chị Hai.*150\.000/);
+ console.log('PASS single opening ledger and two selectable reminder recipients');
+ // Start with the opening balances only for the transaction arithmetic below.
+ await scenario('debt');
  await click('customer:tu');await click('new-debt');await click('go:w04');await fill('sale','180.000');await fill('paidNow','80.000');await click('use-details');assert.equal(await get('[data-balance-after]'),'300.000 ₫');await click('save-debt');
  assert.equal(await get('.receipt-title'),'Đã lưu');
  assert.equal(await el('.sale-goods').count(),0);

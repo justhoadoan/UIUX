@@ -1,3 +1,12 @@
+# Sổ Chợ 1.3 · Kiểm tra ngày 20/12/2026
+
+- **Đúng bản phát hành.** [APK Android](../android-demo/dist/SoCho-Demo.apk) có mã ứng dụng `vn.senahihi.socho.updated`, phiên bản 1.3, mã phiên bản 4. SHA-256 của APK là `2a3d724b70ccfabca42920b16356e13eef9d900463595e16961b2a20170bc2c6`. Đã kiểm tra chữ ký bằng `apksigner verify`.
+- **Khởi động.** Trang trong APK, [bản tương tác](prototype.html) và bản HTML thuyết trình trùng nhau. Lần đầu mở vào W01 với một sổ có sẵn dữ liệu. Kiểm tra trên Chrome ở chiều rộng 320, 390, 768, 1024 và 1440 px đều vào danh sách khách.
+- **Nhắc nợ.** Trên giả lập Android 15, chọn Chị Hai ở W14 và xem lại 150.000 ₫ ở W22. Trên Chrome, kiểm tra tìm theo ghi chú, đổi sang Bà Tư còn nợ 250.000 ₫, ẩn khách hết nợ và giữ nháp riêng cho từng người sau khi mở lại.
+- **Sao lưu.** Trên giả lập Android 15, thử đồng bộ ở W17, mở lịch sử ba bản mẫu, lưu tệp JSON qua trình chọn tệp rồi nhập lại và xác nhận khôi phục ở W18. Đồng bộ liên thiết bị, sao lưu theo lịch và gửi tin là mô phỏng.
+- **Kiểm tra lại.** Chạy `node senahihi-html/check-ledger.cjs` và `node android-demo/tests/check-app.cjs` từ thư mục gốc. Cần Chrome và `playwright-core`, có thể chỉ đường dẫn qua `CHROME_PATH` và `PLAYWRIGHT_CORE`. Bài kiểm tra thứ hai mô phỏng giao tiếp với Android.
+- **Bộ thiết kế v3.3.** Đã kiểm tra 22 khung và 114 liên kết bằng `test.cjs` và `test-native.cjs` trong `figma-prototype/` với API mô phỏng. W14 tĩnh minh họa bước sau khi chọn khách. Thử tìm kiếm và đổi người nhận trong bản tương tác.
+
 ## Scripter v3.1
 
 Mã đầy đủ và mã nối lại đã biên dịch với TypeScript 3.7.5 từ mã nguồn Scripter (rsms/scripter, 2e0444a), chạy với QuickJS và API Figma mô phỏng. Cả hai chọn W01 và có 22 màn, 114 liên kết. Chưa tái hiện được lỗi “expecting ';'” với tệp gốc trong môi trường này. Bản 3.1 đổi cách đọc lỗi và nén dữ liệu để giảm kích thước mã cần dán. Section v3 đã dựng vẫn được nhận diện.

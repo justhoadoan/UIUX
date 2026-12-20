@@ -909,7 +909,7 @@
     },
     {
       "code": "w17",
-      "title": "Sao lưu sổ",
+      "title": "Đồng bộ và sao lưu",
       "links": [
         {
           "action": "go:w11",
@@ -923,7 +923,7 @@
         },
         {
           "action": "go:w12",
-          "label": "Không có mạng",
+          "label": "Sổ đã cập nhật",
           "x": 0,
           "y": 92.8,
           "width": 390,
@@ -944,20 +944,20 @@
         {
           "action": "go:w20",
           "label": "Cài đặt riêng tư",
-          "x": 20,
-          "y": 541.59,
-          "width": 350,
-          "height": 64,
+          "x": 330,
+          "y": 137.59,
+          "width": 40,
+          "height": 40,
           "to": "w20",
           "key": "w17:3"
         },
         {
           "action": "go:w18",
-          "label": "Lấy lại sổ từ bản sao",
+          "label": "Khôi phục từ tệp JSON",
           "x": 20,
-          "y": 772,
+          "y": 717.13,
           "width": 350,
-          "height": 52,
+          "height": 56,
           "to": "w18",
           "key": "w17:4"
         }
@@ -1075,7 +1075,7 @@
         },
         {
           "action": "go:w17",
-          "label": "Sao lưu và lấy lại sổ",
+          "label": "Đồng bộ và sao lưu",
           "x": 20,
           "y": 522.59,
           "width": 350,
@@ -1305,7 +1305,7 @@
     },
     {
       "code": "w17",
-      "name": "Sao lưu"
+      "name": "Đồng bộ và sao lưu"
     }
   ]
 }
