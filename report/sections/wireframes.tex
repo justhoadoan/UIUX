@@ -1,0 +1,97 @@
+\subsection{Wireframes for all 22 screens}\label{ui:wire}
+
+The wireframes show what a seller needs to see before taking an action. Each pair uses the screen identifiers from the sitemap. The links below the figures lead to the corresponding screens in the working prototype.
+
+\newcommand{\wirelink}[2]{\hyperref[#1]{\textcolor[HTML]{06525C}{#2 (p.~\pageref*{#1})}}}
+\newcommand{\wirepage}[6]{%
+  \subsubsection{#1}%
+  #2\par
+  \exhibit{14.6cm}{#3}{#4}{#5}%
+  \par\medskip{\small #6\par}}
+
+\wirepage{Finding a buyer and opening the right account}
+{Two buyers use the name Bà Tư. The note below each name helps the seller identify the household before opening the ledger. The same note remains visible on the account screen.}
+{wire-01-02}
+{W01 and W02. The seller can confirm the buyer's identity while the balance stays hidden. Recording a sale and taking a payment have separate buttons.}
+{fig:wire-01-02}
+{\wirelink{ui:lookup}{Customer search}\hfill\wirelink{ui:privacy}{Account and balance controls}}
+
+\clearpage
+\wirepage{Creating a customer and recording a debt}
+{A seller may know a regular buyer by a familiar name without knowing their phone number. We made the number optional and put the check for similar names before the save button. Once the seller selects the account, the name stays above the amount.}
+{wireframes}
+{W21 and W03. The first form checks for an existing account. The second shows how a debt of 100,000 VND would raise the balance from 200,000 to 300,000 VND.}
+{fig:wire}
+{\wirelink{ui:lookup}{New customer form}\hfill\wirelink{ui:sale}{Credit entry}}
+
+\clearpage
+\wirepage{Calculating a debt and checking a receipt}
+{These examples come from different stalls. At the seafood stall, Chú Bảy subtracts 220,000 VND paid immediately from a sale of 720,000 VND. The receipt on the right belongs to a separate sale at Thảo's stall.}
+{wire-04-05}
+{W04 and W05. The details form calculates 500,000 VND still owed on the fish. The receipt confirms a debt of 100,000 VND for two baskets of tomatoes and identifies the person who recorded it.}
+{fig:wire-04-05}
+{\wirelink{ui:sale}{Sale details}\hfill\wirelink{ui:save}{Receipt}}
+
+\clearpage
+\wirepage{Recovering a failed save and checking a repayment}
+{When a save fails, the seller needs to know whether the buyer's balance changed. We kept the customer and amount on the error screen so the seller can retry the same draft. A repayment has a different check. The seller needs to see how much the buyer will still owe.}
+{wire-06-07}
+{W06 and W07. The failed entry remains a draft. In the repayment example, Hiếu can check that 50,000 VND paid against 300,000 VND leaves 250,000 VND.}
+{fig:wire-06-07}
+{\wirelink{ui:save}{Save and retry}\hfill\wirelink{ui:review}{Repayment}}
+
+\clearpage
+\wirepage{Reviewing a balance and proposing a correction}
+{Bà Tư can follow her purchases and payments without seeing anyone else's balance. Closing the review hides the amounts. If a seller finds an error, the correction form keeps the original amount visible while the seller enters a new amount and a reason.}
+{wire-08-09}
+{W08 and W09. Bà Tư's payments explain the balance on the left. The example on the right concerns Chị Hai. Hiếu proposes reducing her entry by 50,000 VND, pending the owner's decision.}
+{fig:wire-08-09}
+{\wirelink{ui:review}{Private account review}\hfill\wirelink{ui:correction}{Correction request}}
+
+\clearpage
+\wirepage{Approving a change and handing over the phone}
+{An owner needs the original entry, the proposed amount and the reason before deciding. At a shift change, the person taking over needs to know whose name will appear on the next entry. Both screens make responsibility visible before anyone confirms an action.}
+{wire-10-11}
+{W10 and W11. Thảo can approve, reject or defer a request. For a handover she first resolves any unfinished entry, then Hiếu selects his name and enters his own PIN.}
+{fig:wire-10-11}
+{\wirelink{ui:correction}{Owner decision}\hfill\wirelink{ui:handover}{Operator handover}}
+
+\clearpage
+\wirepage{Checking pending entries and possible duplicates}
+{After an outage, a saved sale can be waiting to transfer or it can need a decision from the owner. We separated those states so Chú Bảy can see which records need his attention. Two identical amounts alone cannot tell him how many purchases took place.}
+{wire-12-13}
+{W12 and W13. The queue links to a comparison of two entries for 100,000 VND. Bảy checks the device, time and entry identifier before keeping both, marking a duplicate or postponing the decision.}
+{fig:wire-12-13}
+{\wirelink{ui:sync}{Sync status and duplicate review}}
+
+\clearpage
+\wirepage{Choosing a reminder and keeping a draft}
+{Thảo may prefer to speak to a buyer at the stall. We put that choice beside the message preview so she can decide how to raise the subject. If the connection drops, the draft stays available for another look.}
+{wire-14-15}
+{W14 and W15. The owner checks the recipient, amount and timing. A draft remains unsent when the phone reconnects.}
+{fig:wire-14-15}
+{\wirelink{ui:reminder}{Reminder options and offline draft}\hfill\wirelink{fig:wire-22-16}{Message confirmation}}
+
+\clearpage
+\wirepage{Confirming a message and reading the daily totals}
+{These screens answer two different questions. Before contacting Bà Tư, Thảo checks the recipient and the amount for that one account. At closing time, she needs figures for the whole stall and a way to inspect the entries behind them.}
+{wire-22-16}
+{W22 and W16. The preview gives Thảo one more chance to edit the message. The separate daily example distinguishes 400,000 VND in sales, 180,000 VND received and 320,000 VND still owed.}
+{fig:wire-22-16}
+{\wirelink{ui:reminder}{Message preview}\hfill\wirelink{ui:day}{Daily summary}}
+
+\clearpage
+\wirepage{Choosing a backup and checking its date}
+{A replacement phone can recover only what the selected copy contains. Chú Bảy first checks which records the backup includes and where it is stored. Before restoring, he checks the stall and date against the copy he intended to use.}
+{wire-17-18}
+{W17 and W18. The restore screen warns that a copy saved at 18:00 can omit later transactions. The owner can choose another file or cancel.}
+{fig:wire-17-18}
+{\wirelink{ui:restore}{Backup and restore controls}}
+
+\clearpage
+\wirepage{Managing access and protecting balances}
+{The phone may pass from one person to another during the day. We grouped the operator switch and privacy controls under \textit{Thêm}. The header identifies the current operator before anyone changes how the ledger displays customer information.}
+{wire-19-20}
+{W19 and W20. The settings screen leads to privacy controls. The owner can keep amounts hidden at the counter and restrict access to the ledger and its backup.}
+{fig:wire-19-20}
+{\wirelink{ui:handover}{Settings and operator menu}\hfill\wirelink{ui:privacy}{Privacy controls}}

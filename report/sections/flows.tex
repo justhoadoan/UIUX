@@ -1,0 +1,132 @@
+\flowtitle{01}{Find or create a customer account}{ui:lookup}
+Cô Sáu searches using a familiar name. If several people share it, she compares the notes and asks whose account should carry the debt. The person collecting the goods may be buying for a relative.
+
+\flowpic{01}{13.5}{UF01. Confirm an existing account, try another match or create a customer.}
+
+If no account matches, Cô Sáu enters a name and a distinguishing note. A phone number is optional. A failed save returns her to the form. Selecting or creating an account alone never changes the balance.
+
+\clearpage
+\flowtitle{02}{Record a credit sale}{ui:sale}
+Thảo checks Bà Tư's account. She can enter the unpaid amount \(D\) directly or open the details form and enter the sale total \(S\) and immediate payment \(P\). In this example, \(180{,}000 - 80{,}000 = 100{,}000\) VND.
+
+\flowpic{02}{15.2}{UF02. Review the debt and save once. A failed save leaves the draft available.}
+
+The balance rises from 200,000 to 300,000 VND. If the phone has saved the entry but the network is down, Thảo follows \hyperref[uf:07]{UF07} later. She must never enter the sale again just because the transfer is pending.
+
+\clearpage
+\flowtitle{03}{Record a partial or full repayment}{ui:review}
+Hiếu receives 50,000 VND from Bà Tư. He checks that the account shows 300,000 VND owed and that no correction or dispute is pending. If the balance is uncertain, he stops and reviews the records before accepting a payment in the ledger.
+
+\flowpic{03}{15.4}{UF03. A payment must be positive and no greater than the verified balance.}
+
+Hiếu reviews the resulting 250,000 VND and saves once. Paying the full amount would leave zero and preserve the history. Cancelling before a successful save leaves the debt unchanged. If saving fails, Hiếu can retry from the draft.
+
+\clearpage
+\flowtitle{04}{Check a balance in private}{ui:review}
+Bà Tư asks whether the payment was deducted. Hiếu confirms her account, moves the phone out of other buyers' view and opens \textit{Xem sổ cùng khách}. They read the dated purchases and repayments together.
+
+\flowpic{04}{13.9}{UF04. Both outcomes end with the private view closed and the amounts hidden.}
+
+The opening debt of 200,000 VND plus 100,000 for the sale and less 50,000 paid leaves 250,000. If they disagree, Hiếu can flag the entry or propose a correction through \hyperref[uf:05]{UF05}. Flagging a problem leaves the amount unchanged.
+
+\clearpage
+\flowtitle{05}{Propose and review a correction}{ui:correction}
+Hiếu finds a separate sale entered as 150,000 VND for Chị Hai. He believes the amount should be 100,000 VND. His proposal and Thảo's decision are separate steps so the original entry remains available to both of them.
+
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small,align=center,
+ action/.style={draw=black!70,rounded corners=4pt,fill=blue!4,minimum height=1cm,text width=6cm},
+ branch/.style={draw=black!70,rounded corners=3pt,fill=orange!8,minimum height=1cm,text width=6cm},
+ stop/.style={draw=black!65,rounded corners=9pt,fill=black!4,minimum height=1cm,text width=4cm},
+ path/.style={->,semithick,black!80}]
+\node[action] (a) at (0,0) {Hiếu opens the original entry and enters the proposed amount and reason.};
+\node[branch] (b) at (0,-1.95) {Is the revised amount valid and different, with a reason?};
+\node[stop] (c) at (6.7,-1.95) {Keep the draft. Fix the highlighted field.};
+\node[action] (d) at (0,-4) {Send the proposal to Thảo. Keep the current balance.};
+\node[branch] (e) at (0,-6) {Thảo checks both amounts and the reason. Does she approve?};
+\node[stop] (f) at (6.7,-6) {Reject with a reason, or defer. No balance change.};
+\node[branch] (g) at (0,-8.2) {Did the ledger save the decision?};
+\node[stop] (h) at (6.7,-8.2) {Keep the request pending. Retry or leave for later.};
+\node[action] (i) at (0,-10.45) {Reduce the debt by 50,000 VND once. Retain the original entry and decision.};
+\draw[path] (a)--(b);
+\draw[path] (b)--node[above]{No}(c);
+\draw[path] (c)|-(a);
+\draw[path] (b)--node[right]{Yes}(d);
+\draw[path] (d)--(e);
+\draw[path] (e)--node[above]{No}(f);
+\draw[path] (e)--node[right]{Yes}(g);
+\draw[path] (g)--node[above]{No}(h);
+\draw[path] (g)--node[right]{Yes}(i);
+\end{tikzpicture}
+\captionof{figure}{UF05. Only the owner can approve a proposed adjustment. A rejected request closes. A deferred request stays open.}\label{fig:uf05}
+\end{minipage}
+
+Hiếu switches out of his profile before Thảo reviews the request on the same phone (\hyperref[uf:06]{UF06}). The owner can approve or reject the change. A failed decision during a network interruption still needs a reliability test.
+
+\clearpage
+\flowtitle{06}{Hand the ledger to another operator}{ui:handover}
+Thảo resolves any unfinished entry before giving Hiếu the phone. If he has no access to this stall, the proposed flow waits for the owner to grant it online.
+
+\flowpic{06a}{10.5}{UF06A. Check access to this stall and device before switching profiles.}
+\flowpic{06b}{6.1}{UF06B. Verify the incoming operator and display the active name and role.}
+
+The demo uses existing profiles and sample PINs. A wrong PIN leaves the previous operator active. After a successful switch, only new entries take Hiếu's name.
+
+\clearpage
+\phantomsection\label{uf:07}\flowtitle{07A}{Reconnect and check possible duplicates}{ui:sync}
+At the seafood stall, Chú Bảy and Hậu can still record a sale during an outage. Each saved entry waits on the phone until it can be transferred.
+
+\flowpic{07a}{13.0}{UF07A. Reuse the saved entry when retrying a transfer.}
+
+If the transfer fails, Bảy retries the saved entry with the same identifier. An acknowledgement ends the transfer. If the ledger flags two similar entries, Bảy opens the \hyperref[uf:07B]{review on the next page} before accepting either total.
+
+The prototype simulates reconnection on one device. A transfer between two phones still needs testing.
+
+\clearpage
+\flowtitle{07B}{Review two possible copies of a sale}{ui:sync}
+Two purchases for 100,000 VND each appear one minute apart. Bảy checks the seller, time, goods and device with Hậu. If neither can tell whether the customer bought twice, the decision can wait.
+
+\flowpic{07b}{14.1}{UF07B. Count both genuine sales or mark one as a duplicate. Keep an unresolved decision visible.}
+
+The owner can retain two real purchases or count a duplicate only once. A decision awaiting confirmation remains visible, so the next operator knows what still needs checking.
+
+\clearpage
+\phantomsection\label{uf:08}\flowtitle{08A}{Review a reminder before contacting a buyer}{ui:reminder}
+Thảo checks the customer, due date and balance. A disputed amount returns her to \hyperref[uf:04]{private review} or \hyperref[uf:07]{duplicate review}. She can defer, dismiss or speak privately to the buyer.
+
+\flowpic{08a}{13.8}{UF08A. Only the message option opens a digital preview.}
+
+For Bà Tư, the account shows 250,000 VND after the payment. Thảo can choose to speak to her next time she visits. If she chooses a message, she continues to the \hyperref[uf:08B]{preview} and can still change her mind.
+
+\clearpage
+\flowtitle{08B}{Check the message and decide whether to send}{ui:reminder}
+Thảo reads the recipient, amount and message together. She can edit the draft or return to the contact choices. If the balance changes, she must review the account again.
+
+\flowpic{08b}{14.3}{UF08B. Check the recipient, wording and balance again before authorising a message.}
+
+A draft saved offline remains unsent after reconnecting. The prototype has no delivery service. The delivery outcomes in UF08B describe the intended behaviour.
+
+\clearpage
+\flowtitle{09}{Review the day's figures}{ui:day}
+Thảo opens \textit{Hôm nay} and checks the stall and trading date. This example uses a different day from UF02--UF04. She can inspect the source entries and return to the totals after checking anything unexpected.
+
+\flowpic{09}{14.7}{UF09. Check pending entries and missing sale details before interpreting the figures.}
+
+Sales total 400,000 VND. The stall received 100,000 at the counter and 80,000 on earlier debts. With 100,000 already owed at opening, the closing debt is \(100{,}000 + 300{,}000 - 80{,}000 = 320{,}000\) VND. An amount-only entry leaves the full value of sales and receipts unknown.
+
+\clearpage
+\phantomsection\label{uf:10}\flowtitle{10A}{Restore and verify a ledger}{ui:restore}
+Chú Bảy checks the stall, date and contents of a backup. He stops if the file belongs to another stall or no copy is available.
+
+\flowpic{10a}{12.0}{UF10A. Confirm the backup source and its cutoff before restoring.}
+
+Bảy checks the time of the last copy against the day's work. He can cancel before restoring. If he accepts this copy, the next step is to \hyperref[uf:10B]{verify what it recovered}.
+
+\clearpage
+\flowtitle{10B}{Verify the restored records}{ui:restore}
+Bảy compares the customer list, history and outstanding balances with the copy he selected. If the import fails or any figure differs, he can try again or stop without treating the restored ledger as complete.
+
+\flowpic{10b}{14.5}{UF10B. Compare customers, balances and history with the selected copy. Retry or stop if verification fails.}
+
+A copy made at 18:00 cannot recover a payment entered at 18:15. Bảy needs a newer copy or another record of that payment. The prototype supports exporting and importing a backup file. Recovery on a replacement phone still needs testing.

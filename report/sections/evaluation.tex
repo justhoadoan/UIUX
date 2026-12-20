@@ -1,0 +1,88 @@
+\clearpage
+\section{Prototype \& Evaluation}\label{sec:evaluation}
+
+\subsection{Following a payment through the prototype}\label{sec:ledger-test}
+
+Thảo needs to know how much money came in today. Bà Tư wants to know whether her payment reduced her debt. A single payment has to change both figures without creating another sale. We used this distinction from question~\asked{17} to check the customer account against the daily summary.
+
+We built a high-fidelity Android prototype using WebView. Its 22 screens give us horizontal coverage across the three tabs. The ledger adds vertical depth. Changing a payment updates both the account history and the daily totals.
+
+\subsubsection*{Checking the same transaction in two places}
+
+We installed Sổ Chợ on a physical Android phone. For the checks in this chapter, we ran \texttt{SoCho-Demo.apk} on an Android 15 emulator. In the sample ledger, Bà Tư owed 200,000 VND and Chị Hai owed 150,000 VND. A second customer named Bà Tư had a separate account with a zero balance.
+
+\begin{reporttable}
+\captionof{table}{How one sale and one repayment affect the ledger. All amounts are in VND.}\label{tab:ledger-test}
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+\textbf{What we did} & \textbf{Bà Tư owes} & \textbf{All buyers owe} & \textbf{Sales} & \textbf{Received}\\
+\midrule
+Opened the sample ledger & 200,000 & 350,000 & 0 & 0\\[5pt]
+Sold goods for 180,000 and took 80,000 at the counter & 300,000 & 450,000 & 180,000 & 80,000\\[5pt]
+Recorded a repayment of 50,000 & 250,000 & 400,000 & 180,000 & 130,000\\[5pt]
+Force-stopped and reopened the app & 250,000 & 400,000 & 180,000 & 130,000\\
+\bottomrule
+\end{tabularx}
+\end{reporttable}
+
+The repayment reduced both debt figures by 50,000 VND and increased receipts by the same amount. Sales stayed at 180,000 VND. The \hyperref[ui:day]{closing example on page~\pageref*{ui:day}} uses a separate trading day.
+
+\subsubsection*{Reopening the ledger while offline}
+
+We recorded both transactions with the app in simulated offline mode. After reopening the app, we compared the two stored entries with their originals. Both kept their identifiers, amounts and pending status. The private view showed the purchase and repayment once each. The other Bà Tư still owed nothing.
+
+The prototype simulates connectivity and sends no reminders. We excluded market reporting because the owners had yet to agree on what to share (question~\asked{18}).
+
+\clearpage
+\subsection{Applying usability principles at the stall}\label{sec:inspection}
+
+Cô Sáu prioritised speed and accuracy, Hiếu needed to keep recording payments offline and Chú Bảy worried about losing records (question~\asked{19}). We used these priorities to review the screens against Nielsen's heuristics~\cite{nielsen}. The codes I01--I06 refer to the six concerns in our design review (\textit{Evaluation.pdf}, p.~16).
+
+\subsubsection*{Recognising the right customer before saving}
+
+For two buyers with the same name, a list of names alone forces the seller to remember which account belongs to which household. We put a distinguishing note under each name so the seller can recognise the right household at a glance. The \hyperref[ui:lookup]{new customer form} also shows existing matches before another account is created. This gives the seller a chance to prevent a duplicate at the point of entry.
+
+We used the distinction between effectiveness and efficiency in ISO 9241-11~\cite{iso} to examine the quick entry route (I01). The entry is correct only if the right balance changes once. When the amount is known, a preset replaces several key presses. When the seller needs help with the calculation, the details form subtracts the immediate payment. Both paths end with the same balance check.
+
+\subsubsection*{Making the result of a tap visible}
+
+The wording follows the language used at the stall (I02). The two actions \textit{Ghi thêm nợ} and \textit{Khách trả nợ} describe what is happening to the customer's debt. Showing the balance before and after the change gives the seller a second way to catch a payment entered as a sale.
+
+Visibility of system status matters most when the connection drops (I04). The \hyperref[ui:save]{save screen} answers two questions separately. Did the phone record the entry? Has it reached another device? After \textit{Đã lưu}, the seller can move on even when a transfer is pending. After \textit{Chưa ghi vào sổ}, the seller can retry the draft without typing the sale again.
+
+\subsubsection*{Keeping control of a private or disputed account}
+
+To give buyers control over what others can see (I05), the seller can open \hyperref[ui:review]{one account} and close it to hide the figures again. A reminder stays in draft while offline. Reconnecting alone cannot send it.
+
+For an uncertain balance (I06), a warning alone would still let the seller collect the wrong amount. The prototype blocks repayment while a dispute or correction is pending. The owner can review the original amount and the reason for the proposed change before deciding.
+
+\clearpage
+\subsection{Checking what changed in the ledger}\label{sec:retest}
+
+\subsubsection*{Making a purchase recognisable}
+
+Bà Tư may remember two baskets of tomatoes more easily than a date. We added optional item details so she can recognise the purchase (I03). We then ran regression checks to see whether the details stayed with the right sale and whether quick entry still worked.
+
+\begin{reporttable}
+\captionof{table}{Four regression checks for purchase details}
+\begin{tabularx}{\linewidth}{@{}P{3.6cm}L@{}}
+\toprule
+\textbf{Action} & \textbf{Result in the Android app}\\
+\midrule
+Record a sale & For two baskets costing 180,000 VND with 80,000 paid now, the receipt showed the goods and one new debt of 100,000 VND. The balance rose from 200,000 to 300,000 VND.\\[4pt]
+Reopen the account & The item and quantity were still visible in the ledger and in private review. Closing the review hid the amounts again.\\[4pt]
+Check the day & After reopening the app, the daily summary still showed 180,000 VND in sales and 130,000 VND received. Receipts included 80,000 VND at the counter and the 50,000 VND repayment.\\[4pt]
+Leave details blank & Neither the repayment nor a new quick entry copied the tomato details. The new debt raised the total owed to 500,000 VND. The summary marked sales and receipts as incomplete.\\
+\bottomrule
+\end{tabularx}
+\end{reporttable}
+
+\subsubsection*{Separating a correction request from a balance change}
+
+We used Hiếu’s account to request a change to Chị Hai’s debt from 150,000 to 100,000 VND. The request left the original amount in place. We switched to Thảo’s account and rejected the request. Chị Hai still owed 150,000 VND. We repeated the scenario and approved the change. The history showed the original 150,000 VND entry and a separate reduction of 50,000 VND, leaving 100,000 VND outstanding.
+
+Keeping both records lets the next person on duty explain why the balance changed. The \hyperref[ui:correction]{approval screen} makes the decision visible, and the history preserves the evidence behind it.
+
+\section*{Conclusion}\phantomsection\addcontentsline{toc}{section}{Conclusion}
+
+Sổ Chợ lets a seller record a debt during a rush and a colleague explain it later. The ledger keeps the customer's name, the person who recorded each entry and the payment history together. The private view lets a buyer verify a payment without seeing anyone else's account.

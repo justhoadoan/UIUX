@@ -1,0 +1,36 @@
+\clearpage
+\section{Technical checks}\label{app:checks}
+
+\subsection*{The 18 reference examples}
+
+The results table on page 18 of the accompanying \textit{Evaluation.pdf} marks all 18 examples as passed. The rows below follow its original order. We could verify the recorded outcomes, but the original execution log was unavailable.
+
+\begin{reporttable}
+\begin{tabularx}{\linewidth}{@{}rL@{}}
+\toprule
+\textbf{No.} & \textbf{Result in the reference model (amounts in VND)}\\
+\midrule
+1 & A starting debt of 200,000 plus 100,000 in credit less 50,000 paid leaves 250,000.\\
+2 & Full repayment leaves a zero balance and keeps the payment in the history.\\
+3 & A zero amount is rejected and the balance stays the same.\\
+4 & A payment above the known balance is rejected.\\
+5 & Discarding an unsaved draft leaves the ledger unchanged.\\
+\midrule
+6 & A correction awaiting a decision leaves the balance unchanged.\\
+7 & Rejecting a correction preserves the original amount.\\
+8 & Approving the correction subtracts 50,000 exactly once.\\
+9 & A helper cannot approve a pending correction.\\
+\midrule
+10 & Processing the same entry ID again creates no second posting.\\
+11 & Two genuine sales for equal amounts with distinct IDs both remain.\\
+12 & The ledger rejects an entry from another stall.\\
+13 & The sample day gives 400,000 in sales, 180,000 received and 320,000 owed.\\
+14 & Missing sale figures leave the affected totals unknown.\\
+\midrule
+15 & A reminder cannot be sent offline.\\
+16 & Reconnecting leaves a reminder unsent without explicit approval.\\
+17 & A backup taken at 18:00 excludes an entry recorded at 19:00.\\
+18 & Switching operators preserves the name on an earlier entry.\\
+\bottomrule
+\end{tabularx}
+\end{reporttable}

@@ -1,0 +1,252 @@
+% The four stages per journey use the same scale in the index and the charts.
+\definecolor{journeyink}{HTML}{06525C}
+\definecolor{journeylow}{HTML}{994B24}
+\definecolor{journeymid}{HTML}{475964}
+\definecolor{journeyline}{HTML}{CBDAD8}
+\newcommand{\journeylink}[2]{\hyperref[#1]{\textcolor{journeyink}{#2}}}
+\newcommand{\stagecolour}[1]{\ifnum#1<3 journeylow\else\ifnum#1=3 journeymid\else journeyink\fi\fi}
+\newcommand{\feeling}[1]{\textcolor{\stagecolour{#1}}{\textbf{#1}}}
+\newcommand{\journeyrow}[6]{\journeylink{journey:#1}{#1. #2} &
+  \feeling{#3} & \feeling{#4} & \feeling{#5} & \feeling{#6} & \pageref{journey:#1}\\}
+\newcommand{\boardrow}[3]{\journeylink{board:#1}{#1. #2} & #3 & \pageref{board:#1}\\}
+\newcommand{\journeytitle}[4]{%
+  \subsubsection{#2}\label{#1:#3}%
+  {\small\textbf{#4 #3}\hfill\journeylink{journey:index}{Overview on page~\pageref*{journey:index}}}\par}
+\newcommand{\boardimage}[3]{%
+  \exhibit{16.7cm}{#1}{#2}{fig:#1}%
+  {\small #3}\par}
+\newcommand{\jumpjourney}[1]{\journeylink{journey:#1}{#1}}
+\section{Storyboards \& User Journeys}\label{ch:journeys}
+\subsection{Four situations and ten user journeys}\label{journey:index}
+
+A queue builds up while Cô Sáu weighs vegetables. Bảy tries to recover the ledger after his phone breaks. We drew six panels for each of the four situations. The ten journeys break individual tasks into four stages and show where a seller or buyer might need help.
+
+\begin{reporttable}
+\begin{tabularx}{\linewidth}{@{}L P{3.3cm}r@{}}
+\toprule
+\textbf{Storyboard} & \textbf{Related journeys} & \textbf{Page}\\
+\midrule
+\boardrow{1}{A credit sale during the morning queue}{\jumpjourney{1}, \jumpjourney{2}}
+\boardrow{2}{A payment and a private disagreement}{\jumpjourney{3}, \jumpjourney{4}, \jumpjourney{5}}
+\boardrow{3}{Two devices reconnect after an outage}{\jumpjourney{7}}
+\boardrow{4}{Replacing a damaged phone}{\jumpjourney{10}}
+\bottomrule
+\end{tabularx}
+\end{reporttable}
+
+Emotion hypothesis. We estimated how comfortable each person might feel at each step. The scores and first-person thoughts are our predictions. Each row follows the four steps of that particular journey.
+
+\begin{reporttable}
+\begin{tabularx}{\linewidth}{@{}Lccccr@{}}
+\toprule
+\textbf{User journey} & \textbf{Step 1} & \textbf{Step 2} & \textbf{Step 3} & \textbf{Step 4} & \textbf{Page}\\
+\midrule
+\journeyrow{1}{Select the right customer}{2}{2}{3}{4}
+\journeyrow{2}{Record debt during a busy sale}{2}{3}{3}{4}
+\journeyrow{3}{Record a partial or final payment}{3}{3}{4}{4}
+\journeyrow{4}{Discuss a balance in private}{1}{2}{4}{4}
+\journeyrow{5}{Correct an entry with owner review}{2}{3}{3}{4}
+\journeyrow{6}{Hand the phone to another operator}{2}{3}{3}{4}
+\journeyrow{7}{Reconcile offline records}{2}{2}{3}{4}
+\journeyrow{8}{Choose a tactful debt reminder}{2}{3}{3}{3}
+\journeyrow{9}{Understand the day’s figures}{3}{3}{4}{4}
+\journeyrow{10}{Recover the ledger from a backup}{1}{2}{2}{4}
+\bottomrule
+\end{tabularx}
+\end{reporttable}
+
+Scale. 1 = very uneasy, 2 = uneasy, 3 = neutral, 4 = at ease and 5 = very much at ease. No stage received a predicted score of 5.
+
+The reminder in journey 8 ends at 3. Even if the message leaves Thảo's phone, she may still have to decide whether to try again. She has no way of knowing from that alone whether Bà Tư received it.
+
+We gave the lowest starting score, 1, to two situations. Bà Tư is about to discuss a debt in public and Bảy is looking for a backup. The private review limits what the queue can see. The backup date tells Bảy which entries the copy can contain.
+
+\clearpage
+\subsection{Storyboards}
+\journeytitle{board}{A credit sale during the morning queue}{1}{Storyboard}
+Cô Sáu is weighing vegetables when a relative collects an order. Before entering 100,000 VND, she needs to know whose account should carry the debt.
+\boardimage{morning-queue}{Cô Sáu checks the alias and note, saves the unpaid amount on the phone and hides the balance before serving the next customer.}
+{See the journeys for \journeylink{journey:1}{selecting a customer} and \journeylink{journey:2}{recording a credit sale}.}
+
+\clearpage
+\journeytitle{board}{A payment and a private disagreement}{2}{Storyboard}
+Bà Tư hands Hiếu 50,000 VND and wants to know why she still owes money. With other buyers nearby, the two need a way to check one account privately.
+\boardimage{private-review}{Hiếu and Bà Tư trace the balance to 250,000 VND. If they disagree, Hiếu records the reason and preserves the original entry.}
+{Bà Tư might remember buying two baskets of tomatoes without remembering the time or the exact amount. When a seller enters the item and quantity, we show both on the receipt, in the ledger, in the private view and in the daily list.}
+
+{\small See the journeys for \journeylink{journey:3}{recording the payment}, \journeylink{journey:4}{checking the balance} and \journeylink{journey:5}{requesting a correction}.}
+
+\clearpage
+\journeytitle{board}{Two devices reconnect after an outage}{3}{Storyboard}
+Bảy and his helper have each saved a 100,000 VND entry at the seafood stall. When the phones reconnect, Bảy needs to work out how many purchases actually took place.
+\boardimage{reconnect}{Bảy checks the goods, times and operators. He keeps two genuine sales or marks a duplicate with a reason. The decision stays pending until the system acknowledges it.}
+{See \journeylink{journey:7}{journey 7} for the checks before and after reconnection.}
+
+\clearpage
+\journeytitle{board}{Replacing a damaged phone}{4}{Storyboard}
+Bảy can no longer open his ledger. Yesterday's backup may help him resume work, but he also needs to identify payments made after the copy was saved.
+\boardimage{replacement-phone}{The preview identifies the stall and the 18:00 cutoff. After restoring the copy, Bảy checks customers, payments and balances before relying on the ledger.}
+{See \journeylink{journey:10}{journey 10} for the recovery checks and the treatment of missing entries.}
+
+% Each chart and table share the four stage names and their predicted scores.
+\newcommand{\emotionchart}[8]{%
+  \par\smallskip
+  \noindent\textbf{Emotion hypothesis}\hfill{\small Estimated comfort at each stage}\par
+  \begin{center}
+  \begin{tikzpicture}[x=3.42cm,y=.58cm,font=\small]
+    \foreach \val in {1,...,5}{
+      \draw[journeyline,thin] (-.35,\val) -- (3.35,\val);
+      \node[left,font=\footnotesize] at (-.40,\val) {\val};}
+    \draw[journeyink,line width=1.35pt] (0,#2)--(1,#4)--(2,#6)--(3,#8);
+    \foreach \ix/\val in {0/#2,1/#4,2/#6,3/#8}{
+      \node[circle,fill=\stagecolour{\val},text=white,minimum size=14pt,inner sep=0pt,font=\small\bfseries] at (\ix,\val) {\val};}
+    \foreach \ix/\stg in {0/#1,1/#3,2/#5,3/#7}{
+      \node[anchor=north,align=center,text width=3.32cm,inner sep=1pt,font=\footnotesize\bfseries] at (\ix,.39) {\stg};}
+  \end{tikzpicture}\\[-2pt]
+  {\footnotesize 1 very uneasy \quad 2 uneasy \quad 3 neutral \quad 4 at ease \quad 5 very much at ease}
+  \end{center}}
+\newenvironment{journeysteps}{%
+  \par\begingroup\small\setlength{\parskip}{0pt}\setlength{\tabcolsep}{0pt}%
+  \renewcommand{\arraystretch}{1.10}%
+  \begin{tabular}{@{}P{5.0cm}@{\hspace{.33cm}}P{4.28cm}@{\hspace{.33cm}}P{5.55cm}@{}}
+  \toprule
+  \textbf{Stage and action} & \textbf{Thought and feeling} & \textbf{Risk and design response}\\
+  \midrule
+}{\bottomrule\end{tabular}\par\endgroup}
+\newcommand{\journeystep}[6]{%
+  \textcolor{journeyink}{\textbf{#1}}\newline #2 & #3\newline \textit{#4}\enspace\textbf{#5/5} & #6\\\addlinespace[6pt]}
+\newcommand{\journeycheck}[3]{%
+  \par\medskip Recovery. #1\par
+  Design choice. #2\par
+  {\small Interface. #3}\par}
+\clearpage
+\subsection{User journeys and emotion hypotheses}
+\journeytitle{journey}{Select the right customer}{1}{Journey}
+A relative has come to collect an order at Cô Sáu's vegetable stall. Two customers go by the same name. With a queue forming, Cô Sáu has to work out which household will pay.
+
+\emotionchart{Ask}{2}{Find}{2}{Confirm or create}{3}{Continue}{4}
+\begin{journeysteps}
+\journeystep{Ask}{Ask who will pay and which name they use at the stall.}{“Which family account should I use?”}{Cautious}{2}{Ask before searching. The person collecting the order may be buying for a relative.}
+\journeystep{Find}{Search by nickname and read the note under each match.}{“There are two similar names.”}{Uncertain}{2}{Keep notes beside each match. A phone number is optional.}
+\journeystep{Confirm or create}{Confirm who owes the money. Create a new alias and note only if no account matches.}{“This is the family account.”}{Clearer}{3}{Keep separate accounts even when names match.}
+\journeystep{Continue}{Open the account with amounts hidden.}{“Now I can record it.”}{Confident}{4}{Keep the name visible through entry and confirmation.}
+\end{journeysteps}
+\journeycheck{Return to search after choosing the wrong person. If the buyer cannot confirm the account, stop. Cancelling creates no account.}{The note below each name lets Cô Sáu compare two households even when she has no phone number.}{Customer search and creation (p.~\pageref{ui:lookup}), account and privacy (p.~\pageref{ui:privacy}).}
+
+\clearpage
+\journeytitle{journey}{Record debt during a busy sale}{2}{Journey}
+Cô Sáu has one hand on the scales when the buyer leaves 100,000 VND unpaid. She needs to record the debt once, even if the connection drops.
+
+\emotionchart{Confirm value}{2}{Enter}{3}{Check and save}{3}{Read and finish}{4}
+\begin{journeysteps}
+\journeystep{Confirm value}{Confirm how much remains unpaid while handing over the goods.}{“I need to keep the queue moving.”}{Pressured}{2}{Wet hands can cause mistaps. Use large controls and short labels.}
+\journeystep{Enter}{Enter the unpaid amount. Add item, quantity and agreed-price details when needed.}{“100,000 still owed.”}{Focused}{3}{Label the unpaid amount clearly. Let the seller skip the other details.}
+\journeystep{Check and save}{Check the name and new balance before saving the sale on the phone.}{“The name and amount are right.”}{Cautious}{3}{Keep the account fixed and prevent a second tap from posting twice.}
+\journeystep{Read and finish}{Read the save status, hide amounts and serve the next person.}{“It is recorded here.”}{Relieved}{4}{Show local save, sync and backup as separate states.}
+\end{journeysteps}
+\journeycheck{Invalid input changes nothing. A failed save keeps the draft and its identifier for retry. Cancelling leaves the balance unchanged.}{The balance preview keeps the customer and the change in view while the seller chooses between quick entry and sale details.}{Quick entry and sale details (p.~\pageref{ui:sale}), save outcomes (p.~\pageref{ui:save}).}
+
+\clearpage
+\journeytitle{journey}{Record a partial or final payment}{3}{Journey}
+Hiếu checks that Bà Tư owes 300,000 VND at Thảo’s stall. She hands him 50,000 VND and asks him to explain the remaining 250,000 VND.
+
+\emotionchart{Receive}{3}{Enter}{3}{Check}{4}{Explain}{4}
+\begin{journeysteps}
+\journeystep{Receive}{Count the money and confirm who paid and whose debt it reduces.}{“I must record this before the next buyer.”}{Alert}{3}{Cash handling distracts attention. Keep the account visible.}
+\journeystep{Enter}{Tap “Khách trả nợ” and enter 50,000 VND.}{“This is money received, not a new debt.”}{Focused}{3}{Name the payment action and show the balance falling.}
+\journeystep{Check}{Compare 300,000 before with 250,000 after. Save once.}{“The remainder matches.”}{Confident}{4}{Reject overpayment. If a pending entry casts doubt on the balance, check it before settling.}
+\journeystep{Explain}{Show the saved payment and remaining balance privately, then hide it.}{“We agree on what remains.”}{Relieved}{4}{When the balance reaches zero, keep the payment history.}
+\end{journeysteps}
+\journeycheck{Reject zero, negative or excessive amounts. Check pending conflicts before settling. Retrying a saved payment must leave the same balance.}{The preview shows the amount left to pay. Even when it reaches zero, the history explains how the customer settled the debt.}{Save outcomes (p.~\pageref{ui:save}), repayment and private review (p.~\pageref{ui:review}).}
+
+\clearpage
+\journeytitle{journey}{Discuss a balance in private}{4}{Journey}
+Bà Tư remembers paying Hiếu. She wants to know why she still owes money. She is worried that the people beside her will hear the answer.
+
+\emotionchart{Ask}{1}{Review}{2}{Reconcile}{4}{Close}{4}
+\begin{journeysteps}
+\journeystep{Ask}{Bà Tư requests an explanation near the busy counter.}{“I do not want others seeing my debt.”}{Uneasy}{1}{Move away from the queue and open a private view.}
+\journeystep{Review}{Hiếu opens only Bà Tư’s account and reveals the amounts to her.}{“Which payment was recorded?”}{Concerned}{2}{Show only her history, with dates, names and types of entry.}
+\journeystep{Reconcile}{Start at 200,000, add 100,000 and subtract 50,000 to reach 250,000 VND.}{“I can follow each change.”}{Clearer}{4}{Flag a disputed row with a reason. Preserve the original entry.}
+\journeystep{Close}{Agree on the amount or leave the dispute open. Hide the figures.}{“The issue has a next step.”}{Reassured}{4}{Keep the amount unchanged until a correction is approved.}
+\end{journeysteps}
+\journeycheck{Close an incorrect account immediately. If a payment may still be waiting to sync, explain the uncertainty and keep the dispute open.}{The private view shows purchases and repayments for one buyer. Closing it hides the figures again.}{Privacy (p.~\pageref{ui:privacy}), private review (p.~\pageref{ui:review}), correction request (p.~\pageref{ui:correction}).}
+
+\clearpage
+\journeytitle{journey}{Correct an entry with owner review}{5}{Journey}
+Hiếu finds a 150,000 VND entry for Chị Hai. The actual debt was 100,000 VND. He can explain the mistake, but Thảo must decide whether to reduce the debt by 50,000 VND.
+
+\emotionchart{Notice}{2}{Propose}{3}{Decide}{3}{Verify}{4}
+\begin{journeysteps}
+\journeystep{Notice}{Compare the transaction with the real sale and identify the error.}{“I need to explain what changed.”}{Concerned}{2}{Keep the original entry visible so Hiếu can explain the error.}
+\journeystep{Propose}{Enter 100,000 and explain the proposed reduction of 50,000 VND.}{“The owner needs this evidence.”}{Focused}{3}{Show old and proposed values together. Require the reason.}
+\journeystep{Decide}{The owner checks the evidence, then approves, rejects or defers the request.}{“Will this affect the correct account?”}{Cautious}{3}{Check the stall and who can approve. Leave the balance alone until approval.}
+\journeystep{Verify}{Check who made the decision and when against the entry history.}{“The change can be explained.”}{Confident}{4}{A failed save leaves the request pending. Rejection keeps the original amount.}
+\end{journeysteps}
+\journeycheck{Require a reason. Cancelling before submission creates no request. A rejected or pending request leaves the original balance intact.}{The request shows both amounts and a reason so Thảo can check the difference before approving it.}{Correction request and owner decision on page~\pageref{ui:correction}.}
+
+\clearpage
+\journeytitle{journey}{Hand the phone to another operator}{6}{Journey}
+Hiếu is taking over from Thảo at the same stall. She hands him the phone with a sale still open. Whichever of them finishes that sale, they need to make sure Hiếu's next entry carries his name.
+
+\emotionchart{Handle draft}{2}{Select}{3}{Verify}{3}{Resume}{4}
+\begin{journeysteps}
+\journeystep{Handle draft}{Save, discard or set aside Thảo’s draft.}{“Whose unfinished sale is this?”}{Cautious}{2}{Keep Thảo's unfinished sale separate from Hiếu's new entries.}
+\journeystep{Select}{Open \textit{Đổi người ghi} and choose Hiếu’s profile.}{“This is my identity.”}{Focused}{3}{Give each helper a named profile so the owner can trace each entry.}
+\journeystep{Verify}{Enter Hiếu’s PIN. New access needs online approval from the owner.}{“What can I do now?”}{Checking}{3}{Offline access still requires an existing profile with the right permissions.}
+\journeystep{Resume}{Check that the header names Hiếu as the helper before the next sale.}{“My records will show my name.”}{Confident}{4}{Keep the original names on older sales. Reserve approvals for the owner.}
+\end{journeysteps}
+\journeycheck{A wrong PIN or cancellation keeps Thảo signed in. A new access request waits for online approval and grants no permissions while offline.}{The header shows the active operator. Earlier transactions keep the name of the person who recorded them.}{Operator menu, profile selection and PIN entry on page~\pageref{ui:handover}.}
+
+\clearpage
+\journeytitle{journey}{Reconcile offline records}{7}{Journey}
+When the two phones at the seafood stall reconnect, Bảy finds a 100,000 VND entry on each. He and his helper need to check whether a customer made two purchases or both of them recorded the same sale.
+
+\emotionchart{Continue offline}{2}{Go online}{2}{Compare}{3}{Confirm sync}{4}
+\begin{journeysteps}
+\journeystep{Continue offline}{Save on the phone and check which entries are waiting to sync.}{“Sales cannot stop for the network.”}{Pressured}{2}{Confirm a local save only after storage succeeds. An unsent record still needs a backup.}
+\journeystep{Go online}{Retry with the same identifiers and check the warning.}{“Are these two sales or one?”}{Uncertain}{2}{Do not automatically remove separate sales merely because their amounts match.}
+\journeystep{Compare}{The owner compares operators, times, goods and payments with those involved.}{“I need the actual event.”}{Focused}{3}{Keep both sales, mark a duplicate and give a reason, or wait for more evidence.}
+\journeystep{Confirm sync}{Save the owner’s decision and wait for acknowledgement.}{“Our shared record now agrees.”}{Relieved}{4}{Keep the decision pending until the system confirms it.}
+\end{journeysteps}
+\journeycheck{Retry using the same entry identifiers. A helper may flag a possible duplicate. Only the owner can settle it, and a failed decision stays pending.}{The comparison includes time, operator and goods because two purchases can have the same price.}{Pending entries and side-by-side comparison on page~\pageref{ui:sync}.}
+
+\clearpage
+\journeytitle{journey}{Choose a tactful debt reminder}{8}{Journey}
+The date Bà Tư agreed to pay is approaching. Thảo wants to remind her privately. If she sends a message, she may still be unsure whether it arrived.
+
+\emotionchart{Review}{2}{Choose}{3}{Approve}{3}{Follow up}{3}
+\begin{journeysteps}
+\journeystep{Review}{Check the date, balance and buyer’s contact preference.}{“A blunt reminder may upset a regular.”}{Cautious}{2}{The owner reviews reminders before any debt message is sent.}
+\journeystep{Choose}{Discuss in person, defer, dismiss or prepare a private message.}{“Which channel is suitable?”}{Thoughtful}{3}{Let Thảo choose whether a message suits this customer.}
+\journeystep{Approve}{Check the name, amount and wording before tapping Send.}{“This wording is appropriate.”}{Focused}{3}{Hide debt in public notifications. When offline, save a draft.}
+\journeystep{Follow up}{Check whether sending succeeded, failed or remains uncertain. A sent message may still be unread.}{“Did it actually send?”}{Checking}{3}{Keep drafts unsent on reconnect. Check delivery before trying again.}
+\end{journeysteps}
+\journeycheck{Cancel without sending. Keep offline drafts unsent after reconnection. If the balance changes or remains disputed, check it again before contacting the buyer.}{Thảo can check the recipient and amount together. A draft remains unsent when the connection returns.}{Reminder options, recipient preview and unsent draft on page~\pageref{ui:reminder}.}
+
+\clearpage
+\journeytitle{journey}{Understand the day’s figures}{9}{Journey}
+At closing time, Thảo checks why the amount she took in differs from the value of the goods she sold. This separate sample day begins with customers owing 100,000 VND. All figures are in VND.
+
+\emotionchart{Open summary}{3}{Read figures}{3}{Explain changes}{4}{Act}{4}
+\begin{journeysteps}
+\journeystep{Open summary}{Read today’s date and whether entries remain unsynced.}{“Is this complete?”}{Checking}{3}{Show what the figures cover and whether they might change.}
+\journeystep{Read figures}{Compare 400,000 in sales, 180,000 received and 320,000 still owed.}{“These are different quantities.”}{Focused}{3}{Give each amount its own label.}
+\journeystep{Explain changes}{Start at 100,000, add 300,000 in new debt and deduct 80,000 in repayments.}{“This explains why debt rose.”}{Clearer}{4}{Count money paid at purchase once, under receipts.}
+\journeystep{Act}{Inspect any unexpected entry and check which sales the report covers.}{“I know what this report covers.”}{Confident}{4}{Mark sales or receipts as partial when optional details are missing.}
+\end{journeysteps}
+\journeycheck{Leave missing amounts blank, flag incomplete totals and let Thảo check the original sales. These records alone cannot establish profit.}{The summary separates 400,000 VND in sales from 180,000 VND received, including 80,000 VND collected on older debts.}{Daily totals and individual transactions on page~\pageref{ui:day}.}
+
+\clearpage
+\journeytitle{journey}{Recover the ledger from a backup}{10}{Journey}
+Bảy has replaced his damaged phone. He has to find a copy he can open, confirm he owns the stall and work out which payments he can recover.
+
+\emotionchart{Locate}{1}{Preview}{2}{Restore}{2}{Verify records}{4}
+\begin{journeysteps}
+\journeystep{Locate}{Find the backup and check that Bảy can open it as the owner.}{“Who can read this copy?”}{Worried}{1}{Show who can open the copy and where the owner can find it.}
+\journeystep{Preview}{Check the 18:00 cutoff and which entries the copy includes.}{“This copy stops before today.”}{Concerned}{2}{Warn Bảy that payments recorded later may be missing.}
+\journeystep{Restore}{Keep a recoverable copy of current data. Confirm and run the restore.}{“Please keep the history intact.”}{Cautious}{2}{If the restore fails, say so and keep the previous data available.}
+\journeystep{Verify records}{Check customers, sample payments, edit history and totals against the copy.}{“I know what was recovered.”}{Reassured}{4}{Keep mismatches open. Look for evidence of later payments.}
+\end{journeysteps}
+\journeycheck{Reject unreadable files and copies from another stall. Cancellation leaves the current records intact. Reconcile later entries using independent evidence.}{The restore screen shows the backup time before confirmation. A copy saved at 18:00 cannot contain a payment made at 18:15.}{Backup contents, date and restore confirmation on page~\pageref{ui:restore}.}
+

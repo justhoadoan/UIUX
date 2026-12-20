@@ -1,0 +1,47 @@
+\clearpage
+\addtocontents{toc}{\protect\newpage\protect\section*{Table of Contents (continued)}}
+\section{Sitemap, Wireframes \& UI Design}\label{ch:design}
+
+\subsection{How the sitemap groups 22 screens}\label{ui:nav}
+
+When a buyer asks how much she owes, the seller starts with a name. At closing time, the owner starts with a date. We gave these two starting points their own tabs, \textit{Khách hàng} and \textit{Hôm nay}. The third tab, \textit{Thêm}, groups work that concerns the whole stall, such as handing over a shift or restoring the ledger.
+
+\exhibit{13cm}{sitemap}{The three tabs lead to customer accounts, daily figures and stall settings. The lower boxes show owner permissions and information shared across screens.}{fig:map}
+
+If Hiếu opens Bà Tư's account, both \textit{Ghi thêm nợ} and \textit{Khách trả nợ} carry her name into the next screen. The header shows the stall and the person on duty. After an interruption, Hiếu can check both names before entering an amount.
+
+The route for a correction depends on who is signed in. Hiếu starts from the disputed entry and sends a proposal. Thảo opens the pending request under \textit{Thêm} and decides whether to approve it (page~\pageref{ui:correction}).
+
+\clearpage
+\input{sections/wireframes}
+\clearpage
+\input{sections/interface}
+\clearpage
+\subsection{Reading the daily summary}\label{ui:day}
+
+On 30 November, the stall sold 400,000 VND worth of goods but took in only 180,000 VND. Customers still owed 320,000 VND at closing time. These figures come from a separate sample day for the whole stall, with its own opening balance.
+
+\begin{minipage}[t]{.40\linewidth}
+\vspace{0pt}
+\mobileview{.99}{daily-totals}
+\captionof{figure}{The daily summary for 30 November. All amounts are in VND.}
+\end{minipage}\hfill
+\begin{minipage}[t]{.545\linewidth}
+\vspace{0pt}
+Sales. Two purchases of 200,000 each came to 400,000. The buyers paid 100,000 at the counter and bought the remaining 300,000 on credit.
+
+\medskip
+Receipts. The 100,000 paid at the counter and 80,000 collected on earlier debts brought the day's receipts to 180,000.
+
+\medskip
+Outstanding debt. Customers already owed 100,000 when the stall opened. Adding 300,000 in new credit and subtracting 80,000 in repayments left 320,000.
+
+\medskip
+Incomplete records. If the seller enters only the unpaid amount, the ledger can still track the debt. It cannot tell how much the buyer paid at the counter. The affected totals for sales and receipts must be marked incomplete.
+
+\medskip
+Profit. Working out profit would also require the cost of goods and the stall's running expenses. The ledger records neither.
+\end{minipage}
+
+\clearpage
+\input{sections/journeys}

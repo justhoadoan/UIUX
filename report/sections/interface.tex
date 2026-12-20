@@ -1,0 +1,102 @@
+\subsection{Finding the right customer}\label{ui:lookup}\label{sec:ui}
+
+A familiar name can lead Thảo to two different accounts. In the interview, Cô Sáu described asking for another clue when buyers shared a nickname (question~\asked{4}). We put that clue directly under each name so Thảo can compare the two Bà Tư entries without opening either account.
+
+\screenpair{customer-list}{add-customer}{The list shows an identifying note under each name. The new customer form flags a matching name before Thảo creates another account.}
+
+If a relative collects the order, Thảo can ask which household to charge. The notes let her check the answer without showing anyone's debt. The highlighted \textit{Khách hàng} tab shows where she is. On the new customer form, a back arrow returns her to the list. If the name already exists, the form offers \textit{Kiểm tra trước khi thêm}. She can check the existing account or continue if this really is a new customer.
+
+\clearpage
+\subsubsection*{Opening an account in front of a queue}\phantomsection\label{ui:privacy}
+
+A customer standing behind Bà Tư might see the phone as Thảo searches. We kept the name and note visible for identification and covered the balance with dots. Thảo can turn the screen towards Bà Tư before tapping \textit{Hiện}.
+
+\screenpair{account}{privacy}{Thảo can hide balances in the customer list, hide them again when she leaves an account and keep amounts out of notifications.}
+
+Question~\asked{16} covered reading and entering information on a small screen. We used Be Vietnam Pro for Vietnamese names and labels, with dark text on light surfaces. The teal panel groups the balance with its visibility control. The word \textit{Hiện} beside the eye tells Thảo what tapping it will do.
+
+For a question about an earlier payment, \textit{Xem sổ cùng khách} opens just this buyer's history. Closing the review hides the amounts again (page~\pageref{ui:review}).
+
+\clearpage
+\subsection{Recording a credit sale}\label{ui:sale}
+
+Cô Sáu described tapping small buttons with wet fingers while weighing goods (question~\asked{13}). We put the keypad and save button near the bottom for one-handed use. A seller can choose 100,000 VND with one tap instead of typing the digits.
+
+\screenpair{enter-debt}{sale-details}{Thảo can enter 100,000 VND directly or subtract the 80,000 already paid from the 180,000 sale. Both routes show a change from 200,000 to 300,000 VND before saving.}
+
+The amount uses 42~px type in a \(390\times844\) CSS pixel viewport and 36~px at \(360\times640\). We kept the keys 48~px high with 4~px gaps to help sellers avoid tapping a neighbouring digit. The save button is 52~px high.
+
+We checked the APK on an Android emulator at 320~dpi. All keys were visible at \(720\times1376\) pixels. At \(720\times1280\), the system bars left less room for the app. The fixed save button covered part of the bottom row. We had to scroll to see all three keys in full.
+
+\clearpage
+\subsubsection*{Did the entry reach the ledger?}\phantomsection\label{ui:save}
+
+Hiếu and Chú Bảy said they still have to record payments during an outage (question~\asked{14}). A network warning alone leaves a seller wondering whether to tap Save again. We put connection status in the top strip and the result of the save beside the transaction.
+
+\screenpair{receipt}{save-error}{On the left, \textit{Đã lưu} confirms a local save with one entry waiting to sync. On the right, \textit{Chưa ghi vào sổ} tells Thảo the balance has not changed.}
+
+The check mark and warning icon have different shapes and each has a text label. If glare makes the colours hard to distinguish, the words still identify the outcome. After a successful save, Thảo can return to the list. After a failure, \textit{Lưu lại} retries the same draft. She can also keep it for later or discard it.
+
+\clearpage
+\subsection{Receiving a payment and checking the balance}\label{ui:review}
+
+By the time Bà Tư comes back with 50,000 VND, Hiếu has taken over. He can see how much she will owe before he taps \textit{Ghi tiền khách trả}. The button names the payment so he can check that he is reducing the debt.
+
+\screenpair{repayment}{customer-view}{Hiếu records 50,000 VND against a balance of 300,000 VND. Bà Tư can then check the purchase and repayment together in a private view.}
+
+\[
+200{,}000 + 100{,}000 - 50{,}000 = 250{,}000\ \text{VND}.
+\]
+Thảo already took the first 80,000 VND off the price of the tomatoes. If Hiếu also recorded it as a repayment, the ledger would understate the debt by that amount. When they close the review, the figures disappear.
+
+\clearpage
+\subsection{Sharing a ledger across shifts}\label{ui:handover}
+
+When Thảo hands her phone to Hiếu, her name remains in the header alongside the stall and her role. Hiếu can change the operator under \textit{Thêm}, where he can also see pending work and privacy settings.
+
+\screenpair{settings}{operator}{The menu shows two pending entries and one correction request. Selecting Hiếu's name leaves Thảo signed in until he confirms the switch.}
+
+Hiếu chooses his profile and enters his PIN. From then on, new entries carry his name. Thảo's earlier sales still carry hers. The prototype illustrates the handover. We have yet to verify access controls on a shared phone.
+
+\clearpage
+\subsubsection*{Correcting a mistake with the owner's approval}\phantomsection\label{ui:correction}
+
+Hiếu entered 150,000 VND for Chị Hai instead of 100,000 VND. He can propose the correct amount and explain the difference. The account keeps its current balance while the request awaits a decision.
+
+\screenpair{correction}{approval}{Hiếu proposes a reduction of 50,000 VND. Thảo sees the original amount, proposed amount, reason and requester before deciding.}
+
+The helper's action is labelled \textit{Gửi chủ sạp duyệt}. Only the owner sees \textit{Đồng ý sửa}, \textit{Từ chối} and \textit{Để sau}. Deferring the decision leaves the request open so Thảo can check the sale with Hiếu or Chị Hai first.
+
+\clearpage
+\subsubsection*{Checking a possible duplicate after a network outage}\phantomsection\label{ui:sync}
+
+Two phones at Bảy's seafood stall show purchases for Hùng rau, each for 100,000 VND, one minute apart. Did Hùng buy a second basket of fish, or did Bảy and Hậu both write down the same sale?
+
+\screenpair{sync}{duplicates}{The first screen separates pending transfers from possible duplicates. The second lets Bảy compare the devices, sellers, goods and times side by side.}
+
+Bảy can ask Hậu before deciding. If Hùng made two purchases, Bảy keeps both. If the two records describe one purchase, he keeps one. The prototype simulates this comparison on one device. A live transfer between phones remains unverified.
+
+\clearpage
+\subsection{Choosing how to remind a customer}\label{ui:reminder}
+
+When a payment falls due, Thảo first checks the account. She may know that a regular customer prefers a quiet word at the stall, while another would like a private message and time to check the figures at home.
+
+\begin{center}
+\mobileview{.311}{reminder}\hfill
+\mobileview{.311}{preview}\hfill
+\mobileview{.311}{draft}\par
+\captionof{figure}{From left to right, Thảo’s options for contacting Bà Tư, the message preview and the draft she can keep offline.}
+\end{center}
+
+Thảo can speak to Bà Tư in person, put the reminder off until later or skip it this time. If she chooses to write, she can check the recipient and the identifying note alongside the 250,000 VND balance and the due date. She can still edit the wording or go back.
+
+If the connection drops, Thảo can save the draft or decide to speak in person. When the connection returns, the phone leaves the draft unsent. Our prototype simulates sending a message. It has no connection to a messaging service.
+
+\clearpage
+\subsection{Backing up and restoring the ledger}\label{ui:restore}
+
+When we asked what should survive a lost phone (question~\asked{15}), Hiếu needed the earlier entries that explain a balance. We put the stall name, backup date and time above the restore button so the owner can check which records the copy could contain.
+
+\screenpair{backup}{restore}{The latest copy is dated 30 November at 18:00. Bảy confirms the stall and time before he restores it. A warning identifies the risk to later transactions.}
+
+Bảy must confirm that he checked the stall and date. If the copy is wrong, he can choose another file or cancel. Even the right copy from 18:00 misses a payment at 18:15. The warning gives him a reason to check later payments before asking a customer to pay again.

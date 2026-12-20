@@ -1,0 +1,149 @@
+% !TEX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=2.75cm]{geometry}
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{lmroman12-regular.otf}[
+  BoldFont=lmroman12-bold.otf,
+  ItalicFont=lmroman12-italic.otf,
+  BoldItalicFont=lmroman10-bolditalic.otf
+]
+\setmonofont[Scale=MatchLowercase]{lmmono10-regular.otf}
+\usepackage{amsmath}
+\usepackage{booktabs,tabularx}
+\usepackage{caption,graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{setspace,titlesec}
+% Support compiling main.tex inside report/ or report/main.tex from its parent.
+\makeatletter
+\def\input@path{{./}{report/}}
+\makeatother
+\graphicspath{{./}{report/}}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\setstretch{1.0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{3}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+\numberwithin{equation}{section}
+\titleformat{\section}{\normalfont\LARGE\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{18pt}{12pt}
+\titlespacing*{\subsection}{0pt}{13pt}{6pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
+\captionsetup{font=small,labelfont=bf,labelsep=space,hypcap=false}
+\captionsetup[table]{position=top,skip=10pt}
+\renewcommand{\contentsname}{Table of Contents}
+\hypersetup{
+  bookmarksdepth=3,
+  pdftitle={Sổ Chợ — A Mobile Ledger for Wholesale Market Stalls},
+  pdfauthor={Team SenaHiHi},
+  pdfsubject={User Interface and User Experience, IT4441E}
+}
+\pagestyle{plain}
+\raggedbottom
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\source}[1]{\par\noindent{\footnotesize #1\par}}
+
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newenvironment{reporttable}{\par\begingroup\small\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{4pt}}{\par\endgroup}
+\newcommand{\exhibit}[4]{\par\begin{minipage}{\linewidth}\centering
+\includegraphics[width=\linewidth,height=#1,keepaspectratio]{figures/#2.png}
+\captionof{figure}{#3}\label{#4}\end{minipage}\par}
+\definecolor{screenedge}{HTML}{BCCDCA}
+\newcommand{\mobileview}[2]{%
+  \begingroup\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.45pt}%
+  \fcolorbox{screenedge}{white}{\includegraphics[width=#1\linewidth]{figures/#2.png}}%
+  \endgroup}
+\newcommand{\screenpair}[3]{%
+  \par\medskip\begin{minipage}{\linewidth}
+  \centering
+  \mobileview{.434}{#1}\hspace{.055\linewidth}%
+  \mobileview{.434}{#2}
+  \captionof{figure}{#3}
+  \end{minipage}\par\medskip}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{0.20cm}
+{\large\bfseries HANOI UNIVERSITY OF SCIENCE AND TECHNOLOGY\par}
+\vspace{0.65cm}
+\includegraphics[height=3.25cm]{images/hust-logo.png}\par
+\vspace{0.75cm}
+{\large Group Project Report\par}
+\vspace{0.55cm}
+\rule{0.76\textwidth}{0.45pt}\par
+\vspace{0.55cm}
+{\bfseries\fontsize{28pt}{34pt}\selectfont Sổ Chợ\par}
+\vspace{0.28cm}
+{\fontsize{17pt}{22pt}\selectfont A Mobile Ledger for Wholesale Market Stalls\par}
+\vspace{0.55cm}
+\rule{0.76\textwidth}{0.45pt}\par
+\vfill
+{\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}lll@{}}
+\textbf{Course} & \multicolumn{2}{l@{}}{User Interface and User Experience} \\
+\textbf{Course code} & \multicolumn{2}{l@{}}{IT4441E} \\
+\textbf{Group} & \multicolumn{2}{l@{}}{SenaHiHi} \\[6pt]
+\textbf{Authors and student IDs} & Đoàn Trọng Hoà & 20235935 \\
+ & Phạm Hiền Mai & 20235970 \\
+ & Lê Huy Dũng & 20235919 \\
+ & Hồ Việt Quang & 20235991 \\
+ & Hoàng Danh Thái & 20235997 \\
+ & Nguyễn Hữu Tuấn Tú & 20236005 \\
+\end{tabular}\par}
+\vspace{0.80cm}
+{\large December 2026\par}
+\vspace*{0.30cm}
+\end{titlepage}
+
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\input{sections/team}
+\clearpage
+\section*{Abstract}
+\phantomsection
+\addcontentsline{toc}{section}{Abstract}
+A stall owner can jot down a nickname and an amount in a few seconds. A week later, the person on duty may have to explain that entry to a buyer who remembers paying. We designed Sổ Chợ, a Vietnamese mobile ledger, around those two moments. The seller can record just the unpaid amount or add details of the goods. Each repayment gets its own entry.
+
+We based the design on an interview with six roles. We developed six personas and their empathy maps, wrote twelve user stories and analysed ten tasks. We packaged the twenty-two screens of Sổ Chợ as an Android app using WebView. We used one family's account to work through a credit sale, a partial payment and a private balance check. We also explored what happens when two people share the ledger, an entry needs correcting, the network fails or a phone breaks.
+
+We installed Sổ Chợ on a physical Android phone. We then used an Android emulator to trace a sale and a repayment through the ledger and check that both entries survived an app restart. The prototype stores records locally and simulates changes in connectivity.
+
+\vfill
+\begin{center}
+\hyperref[sec:ui]{\mobileview{.300}{customer-list}}\hspace{.027\linewidth}%
+\hyperref[ui:sale]{\mobileview{.300}{enter-debt}}\hspace{.027\linewidth}%
+\hyperref[ui:review]{\mobileview{.300}{customer-view}}\par
+{\small\textit{Finding a customer, recording a debt and reviewing a balance.}\\
+\hyperref[sec:ui]{\textbf{Mobile user interface}}}
+\end{center}
+
+\clearpage
+\begingroup
+\normalsize
+\setstretch{1.03}
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\clearpage
+\pagenumbering{arabic}
+\input{sections/research}
+\input{sections/user-modelling}
+\input{sections/requirements}
+\input{sections/tasks}
+\input{sections/design}
+\input{sections/evaluation}
+\input{references}
+\input{sections/interview-questions}
+\input{sections/test-records}
+\end{document}

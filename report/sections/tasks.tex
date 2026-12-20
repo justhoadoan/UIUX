@@ -1,0 +1,89 @@
+\clearpage
+\section{Task Analysis \& User Flows}\label{ch:tasks}
+
+\subsection{Hierarchical Task Analysis (HTA)}\label{task:hta}
+
+Hierarchical Task Analysis breaks a goal into smaller tasks. A hierarchy shows which actions belong together. A plan says when to perform each action, which steps are optional and where to resume after an interruption.
+
+We used HTA to decide what a seller must do before serving the next buyer. For a credit sale, the goal is to add the correct debt to the correct account exactly once. Thảo needs to check the customer and the amount every time. She may have only a few seconds to do that while the buyer is still there.
+
+\exhibit{6.55cm}{debt-task}{A credit sale broken down into six tasks. \(D\) is the unpaid amount, \(S\) the sale total and \(P\) the amount paid at the counter.}{fig:hta}
+
+Plan 0. Follow steps 1 to 6 in order. Check the stall, operator and account. Enter the debt, choose the level of detail, review the figures and save once. Check the new balance and whether the entry is waiting to sync.
+
+Plan 3. Choose one branch. In 3.1, keep the unpaid amount alone. In 3.2, enter the sale total and the immediate payment. The app calculates \(D = S - P\). Recheck the amount before continuing to step 4. A fully paid sale creates no debt.
+
+If the name or amount is wrong at step 4, return to the relevant step and review again. If saving fails at step 5, retain the draft. If saving succeeds while offline, continue to step 6. Re-entering the sale would charge the buyer twice.
+
+This analysis led us to keep the buyer's name and balance preview on the \hyperref[ui:sale]{entry screen}, place optional details behind a separate control and show \hyperref[ui:save]{save and sync status} separately.
+
+\clearpage
+\subsection{Choosing a method with GOMS}\label{task:goms}
+
+GOMS stands for Goals, Operators, Methods and Selection Rules. It explains how a person chooses between familiar ways of reaching a goal. We applied it to two decisions at the stall. Should Thảo record just the debt or enter the sale details? Can Hiếu take over the ledger using his existing access?
+
+\begin{reporttable}
+\captionof{table}{Applying the four parts of GOMS to a credit sale}
+\begin{tabularx}{\linewidth}{@{}P{3.1cm}L@{}}
+\toprule
+\textbf{Component} & \textbf{What it means at Thảo's stall}\\
+\midrule
+Goal & The intended result. Bà Tư owes an additional 100,000 VND, recorded once under her own account.\\[6pt]
+Operators & The individual actions. Read the name, recall the amount, tap a control, enter a value, compare the figures and wait for confirmation.\\[6pt]
+Methods & Ordered sequences of actions. Thảo can enter the unpaid amount directly or calculate it from the sale total and the money already received.\\[6pt]
+Selection rules & The conditions for choosing a method. Use direct entry if only the debt is known. Use sale details when both amounts are available and the seller wants the sale and receipt included in the daily totals.\\
+\bottomrule
+\end{tabularx}
+\end{reporttable}
+
+\subsubsection*{Recording a sale (UF02)}
+
+Direct entry. Thảo reads the name and identifying note, taps \textit{Ghi thêm nợ} and enters 100,000 VND. She checks that 200,000 becomes 300,000, saves and reads the confirmation. The day’s total sales and receipts remain incomplete if the full price and immediate payment are missing.
+
+Detailed entry. Thảo checks the same account and opens \textit{Chi tiết hàng bán}. She enters 180,000 VND for the goods and 80,000 VND paid now. She checks the calculated debt of 100,000, reviews the new balance and saves once. This route also records the 80,000 received at the counter.
+
+\subsubsection*{Changing the operator (UF06)}
+
+Existing access. Thảo finishes or discards any draft. Hiếu opens the operator list, selects his profile, enters his PIN and checks the name and role in the header. His next entry carries his name. Earlier entries keep their original authors.
+
+New access. If Hiếu has no permission for this stall, the proposed method adds a request and an online decision from the owner before the PIN check. The prototype demonstrates switching between existing profiles. It does not issue new permissions.
+
+The selection rule depends on access to this stall. Knowing how to use the phone does not authorise Hiếu to change another person's entries.
+
+\clearpage
+\subsection{User scenarios and alternative paths}\label{task:index}
+
+Each scenario has a matching user flow (UF). The linked numbers lead to the diagrams in Section~\ref{task:flows}. Each diagram shows the main decisions and how to stop or recover safely.
+
+\newcommand{\flowrow}[4]{\hyperref[uf:#1]{\textcolor[HTML]{06525C}{UF#1}}\newline #2 & #3 & #4 & \pageref{uf:#1}\\[5pt]}
+\begin{reporttable}
+\captionof{table}{Ten tasks, their main risks and the corresponding flows}
+\begin{tabularx}{\linewidth}{@{}P{3.05cm}LLr@{}}
+\toprule
+\textbf{Flow and task} & \textbf{Usual outcome} & \textbf{If something goes wrong} & \textbf{Page}\\
+\midrule
+\flowrow{01}{Select a customer}{Cô Sáu finds the right account or creates one.}{Ask whose account to use. Stop if identity is unclear.}
+\flowrow{02}{Record credit}{Thảo adds the unpaid part once and checks the balance.}{Retain the draft after a failed save. Retry the same entry.}
+\flowrow{03}{Receive payment}{Hiếu records a partial or full payment.}{Reject invalid amounts. Pause when the balance is disputed.}
+\flowrow{04}{Review an account}{Bà Tư and Hiếu check one account in private.}{Flag a disputed entry for review and hide the amounts on exit.}
+\flowrow{05}{Correct an entry}{Hiếu proposes a change. Thảo reviews it.}{Leave the balance unchanged on rejection, delay or failure.}
+\flowrow{06}{Change operator}{Hiếu checks his name and role before the next sale.}{Stop the switch if a draft is open or the identity check fails.}
+\flowrow{07}{Reconnect}{Chú Bảy reviews pending entries and possible duplicates.}{Retry saved entries. Leave uncertain matches for review.}
+\flowrow{08}{Review a reminder}{Thảo chooses whether and how to contact a buyer.}{Save a draft offline. Recheck the debt before sending.}
+\flowrow{09}{Close the day}{Thảo checks sales, receipts and outstanding debt.}{Flag incomplete totals and identify which entries need attention.}
+\flowrow{10}{Restore a ledger}{Chú Bảy verifies a dated copy against the restored records.}{Reject the wrong stall's file and check for gaps after the backup.}
+\bottomrule
+\end{tabularx}
+\end{reporttable}
+
+UF02--UF04 follow one household at Thảo's stall. UF08 uses the same account. UF05 concerns a different buyer, and UF09 uses a separate trading day. Cô Sáu and Chú Bảy have their own ledgers. Ông Lâm has no access to these records.
+
+\clearpage
+\subsection{User flows for all ten scenarios}\label{task:flows}
+
+Ovals mark the start and end of a route. Pale yellow shapes mark decisions. Dashed boxes connect two parts of a flow. The diagrams describe the intended process. Where the prototype simulates a step, the text explains what can be checked on screen.
+
+\newcommand{\flowtitle}[3]{\subsubsection*{UF#1\quad #2}\phantomsection\label{uf:#1}%
+{\small\hyperref[task:index]{Flow index (p.~\pageref*{task:index})}\hfill\hyperref[#3]{Related screen (p.~\pageref*{#3})}}\par}
+\newcommand{\flowpic}[3]{\exhibit{#2cm}{uf#1}{#3}{fig:uf#1}}
+\input{sections/flows}

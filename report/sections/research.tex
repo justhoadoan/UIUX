@@ -1,0 +1,145 @@
+\section{Introduction}\label{intro}
+
+\subsection{The problem at a market stall}
+
+Bà Tư hands Thảo 80,000 VND for two baskets of tomatoes worth 180,000 VND. The next customer is already waiting. Thảo needs to write down the remaining 100,000 VND before she forgets. By the time Bà Tư comes back to pay, Hiếu may have taken over the stall. He needs to know what Thảo wrote down and how much Bà Tư has already paid.
+
+In a notebook, Thảo might write just a nickname and an amount. She knows which Bà Tư she served. Hiếu may know two people by that name. Even if he finds the right page, he may have trouble explaining which purchase a payment from last week covered. We wanted to keep entries as brief as they are on paper while giving both sellers enough information to explain a balance.
+
+\subsection{Project scope}
+
+Sổ Chợ follows a credit sale from the first entry to the last repayment. The person recording the sale and the person collecting the money may work different shifts. We designed the ledger so that either person can explain the balance to the buyer.
+
+Three questions guided the project. The working conditions in Table~\ref{tab:conditions} explain why each matters at the stall.
+
+\begin{enumerate}
+\item How can a seller identify the right account when two customers share a nickname or a relative collects the goods?
+\item What does the seller need to enter while the queue is moving, and which details can wait?
+\item How can a buyer check that a payment counted without exposing another customer's account?
+\end{enumerate}
+
+We explored these questions in an interview and built an interactive prototype. The prototype covers a single stall's ledger, including shift changes, corrections and recovery after an interruption. Sharing figures across stalls remains outside its scope.
+
+\clearpage
+\section{User Research \& CUSTOM}\label{research:chapter}
+
+\subsection{Research methodology and the CUSTOM framework}\label{research:method}
+\newcommand{\asked}[1]{\hyperlink{interview-question-#1}{\textcolor[HTML]{06525C}{#1}}}
+
+We used a semi-structured interview to follow a sale from the counter to final payment. Our 19 questions covered six topics. We grouped the 43 responses from six roles by task and used the six stages of CUSTOM to analyse them.
+
+The first four stages of CUSTOM cover the setting, the people, their working relationships and the records they use. We used the same interview to build six personas in Section~\ref{model:chapter}. In Section~\ref{req:analysis}, stages 5 and 6 of CUSTOM turn the interview findings into requirements and acceptance criteria.
+
+\subsection{Organizational context}\label{research:context}
+
+CUSTOM stage 1. The stall needs to keep serving customers while keeping an accurate record of who owes what. A missing entry can cost the seller money. A duplicate can lead to a buyer paying twice.
+
+
+Stall owners and authorised helpers record credit sales and repayments on a small Android phone. They usually have only the time between one customer and the next to find the right account and enter the amount. They use Vietnamese at the counter and record amounts in VND.
+
+At a shift change, whoever takes over checks for pending entries. At closing time, the owner compares sales with the money collected and the amount customers still owe. Buyers can ask to check their own payments privately. Market management may request totals that the owners agree to share, but has no access to individual ledgers.
+
+\begin{reporttable}
+\captionof{table}{Working conditions and potential risks at the stall}\label{tab:conditions}
+\begin{tabularx}{\linewidth}{@{}P{5.3cm}L@{}}
+\toprule
+\textbf{Condition} & \textbf{What could go wrong?}\\
+\midrule
+Wet hands or one hand busy & The seller taps the wrong amount while weighing goods.\\[4pt]
+Sunlight on the screen & Glare makes two similar customer names hard to tell apart.\\[4pt]
+Noise and interruptions & The seller misses a sound or forgets which account is open.\\[4pt]
+Other buyers nearby & Someone in the queue sees another customer's debt.\\[4pt]
+Shared phone & A helper records a sale under the owner's name.\\[4pt]
+Unreliable mobile data & The seller enters a payment twice because it is unclear whether the first attempt succeeded.\\
+\bottomrule
+\end{tabularx}
+\end{reporttable}
+
+\clearpage
+\subsection{Stakeholders and work-groups}\label{research:people}
+
+CUSTOM stage 2. We chose three stall owners, a family helper and a regular buyer to follow a credit sale across shifts. We included a market representative to understand requests for figures from outside the stall.
+
+\begin{reporttable}
+\captionof{table}{Who could answer each research question?}
+\begin{tabularx}{\linewidth}{@{}P{3.6cm}LP{2.7cm}@{}}
+\toprule
+\textbf{Interviewee} & \textbf{What we wanted to find out} & \textbf{Key questions}\\
+\midrule
+Cô Sáu\newline Vegetable seller & What can a seller record while weighing goods? How does she tell two buyers with the same nickname apart? & \asked{2}, \asked{3}, \asked{4}, \asked{13}\\[6pt]
+Chú Bảy\newline Seafood seller & Which details make a paper entry recognisable later? What happens to sales when the network fails? & \asked{2}, \asked{14}, \asked{19}\\[6pt]
+Chị Thảo\newline Stall owner & How does an owner check who entered a sale, resolve a discrepancy and close the day? & \asked{7}, \asked{8}, \asked{9}, \asked{17}\\[6pt]
+Hiếu\newline Family helper & What can a helper do when two records disagree or when the owner is away? & \asked{6}, \asked{7}, \asked{8}, \asked{9}\\[6pt]
+Bà Tư\newline Regular buyer & Whose account should a relative's order go on? How can the buyer check an earlier payment in private? & \asked{4}, \asked{11}, \asked{12}\\[6pt]
+Ông Lâm\newline Market representative & Which decisions call for figures from several stalls? Which figures would owners agree to share? & \asked{18}, \asked{19}\\
+\bottomrule
+\end{tabularx}
+\end{reporttable}
+
+CUSTOM stage 3. Thảo and Hiếu share responsibility for one ledger. With a notebook, Hiếu may have to ask Thảo what an entry means. In Sổ Chợ, both can see who recorded it, while Thảo reviews proposed corrections.
+
+When Bà Tư checks a payment, she and the seller need to see the same account in private. Ông Lâm works with stall owners on market totals. That relationship gives him no reason to see a buyer's individual transactions.
+
+\clearpage
+\subsection{Interview questions and findings}\label{research:findings}
+
+We first divided the interview into six topics. For each topic, we agreed on what we wanted to learn and then wrote three or four questions. The full set of 19 questions appears in \hyperref[app:interview]{Appendix~\ref*{app:interview}}.
+
+Each team member led one topic and asked follow-up questions when an answer needed clarification.
+
+We also looked at how KiotViet assigns payments to invoices and how Sổ Bán Hàng schedules reminders. We wanted to know how sellers made those decisions at the stall.
+
+\begin{reporttable}
+\captionof{table}{How the 19 interview questions were grouped}
+\begin{tabularx}{\linewidth}{@{}P{3.6cm}cL@{}}
+\toprule
+\textbf{Topic} & \textbf{Count} & \textbf{What we wanted to learn}\\
+\midrule
+Counter routine & 3 & What must the seller record now and what can wait?\\[4pt]
+Customer and balance & 3 & Who owes the money when a relative collects an order?\\[4pt]
+Shared ledger & 3 & What can a helper change without the owner’s consent?\\[4pt]
+Reminders & 3 & When and how do buyers prefer to be reminded?\\[4pt]
+Phone use & 4 & What makes the phone hard to use at the stall? Which tasks must continue during an outage?\\[4pt]
+Daily close & 3 & Which totals matter at closing time, and why?\\
+\bottomrule
+\end{tabularx}
+\end{reporttable}
+
+Interview findings. The responses show how problems can arise. They do not establish how often they occur.
+
+Cô Sáu sometimes rushed her entries while weighing vegetables. When two regulars shared a nickname, she had to ask for another clue. Bà Tư sometimes sent a relative to collect her order.
+
+Hiếu could lose track of whose account was open when one buyer paid a debt as another bought on credit. He took payments but hesitated to correct mistakes on his own. Thảo wanted to know who made each entry.
+
+In questions~\asked{13}--\asked{16}, we asked what sellers could still do when their hands were busy, the connection dropped or a phone failed. Cô Sáu found small keys difficult to tap with wet hands. Hiếu and Chú Bảy still needed to record payments offline. Hiếu also needed the transaction history on a replacement phone. We asked about reading labels and entering amounts in Vietnamese. We treated glare as a potential risk at an outdoor stall.
+
+Thảo said she would message some buyers and speak to others in person. Bà Tư wanted a quiet word near the date they had agreed on.
+
+When we asked about closing time (question~\asked{17}), Thảo distinguished sales, money received and debt still owed. Question~\asked{18} brought out a limit on sharing. Thảo and Chú Bảy wanted a say in which figures Ông Lâm could see. We then asked each person to choose three priorities (question~\asked{19}). These priorities shaped the prototype in Section~\ref{sec:evaluation}.
+
+\clearpage
+\subsection{Task--object pairs}\label{research:pairs}
+
+CUSTOM stage 4. A task describes what someone is trying to do. Its object is the record or item they work with. When Hiếu collects money, for example, he needs the customer's account and the payment he is about to record. The balance alone cannot tell him which payment a buyer is asking about.
+
+\begin{reporttable}
+\captionof{table}{Records used in ten tasks, from the notebook to the proposed ledger}\label{tab:pairs}
+\begin{tabularx}{\linewidth}{@{}P{3.55cm}LL@{}}
+\toprule
+\textbf{Task and questions} & \textbf{What people rely on now} & \textbf{Object in Sổ Chợ}\\
+\midrule
+Select a customer\newline \asked{3}, \asked{4} & A familiar name and the seller's memory of the household. & A customer account with an alias and a distinguishing note.\\[5pt]
+Record credit\newline \asked{1}, \asked{2}, \asked{5} & A line in the notebook for the unpaid amount. & A sale entry with the debt and optional details of goods and payment.\\[5pt]
+Receive payment\newline \asked{1}, \asked{5} & Cash from the buyer and the previous balance. & A separate payment entry with the amount, time and operator.\\[5pt]
+Review an account\newline \asked{4}, \asked{12} & Earlier purchases and marks recording what the buyer paid. & One customer's purchase and payment history.\\[5pt]
+Correct an entry\newline \asked{6}, \asked{7} & The disputed line and the owner's explanation. & The original entry, proposed change, reason and decision.\\[5pt]
+Change operator\newline \asked{7}, \asked{8} & A shared notebook or phone and a verbal handover. & The active operator's identity and any unfinished entry.\\[5pt]
+Reconnect\newline \asked{9}, \asked{14} & Separate records made during an outage. & Pending entries and possible duplicates from each device.\\[5pt]
+Review a reminder\newline \asked{10}, \asked{11} & The agreed date and the buyer's preferred way to talk. & The recipient, balance and message draft.\\[5pt]
+Close the day\newline \asked{2}, \asked{17} & The day's sales notes and cash on hand. & Dated sales, receipts and outstanding balances with their source entries.\\[5pt]
+Restore a ledger\newline \asked{15} & Whatever records survive the loss of a phone. & A dated backup tied to one stall and its transaction history.\\
+\bottomrule
+\end{tabularx}
+\end{reporttable}
+
+Questions~\asked{13} and~\asked{16} concern conditions that affect several tasks. Questions~\asked{18} and~\asked{19} address the limits of data sharing and the priorities for the prototype.

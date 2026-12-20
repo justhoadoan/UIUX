@@ -1,0 +1,148 @@
+\clearpage
+\section{User Requirements}\label{req:analysis}
+
+\subsection{Stakeholder needs}\label{req:needs}
+
+CUSTOM stage 5. We compared current practice with the records proposed in Table~\ref{tab:pairs}. For example, Hiếu can report an error while Thảo is away. The ledger needs to keep his request separate from the recorded balance until Thảo decides. We use these gaps to define what the ledger must support.
+
+\begin{reporttable}
+\captionof{table}{What each stakeholder needs from the proposed ledger}
+\begin{tabularx}{\linewidth}{@{}P{3.1cm}LL@{}}
+\toprule
+\textbf{Stakeholder} & \textbf{Difficulty with current practice} & \textbf{What the person needs}\\
+\midrule
+Cô Sáu & Two buyers may have the same nickname while others wait. & Distinguish the accounts quickly and record the amount with one hand.\\[5pt]
+Chú Bảy & Losing the phone could mean losing the only copy of the ledger. & Find the original entry and its history, even after replacing a phone.\\[5pt]
+Chị Thảo & Two similar entries may be separate sales or the same sale recorded twice. & Compare who wrote each entry and when before deciding whether to correct it.\\[5pt]
+Hiếu & A payment may relate to a sale from an earlier shift. & Record the payment once and trace it back to the right customer.\\[5pt]
+Bà Tư & The current balance alone cannot show whether a particular payment counted. & Check her own payments privately with the seller.\\[5pt]
+Ông Lâm & Market planning depends on figures that owners agree to share. & Obtain approved totals without seeing individual customer accounts.\\
+\bottomrule
+\end{tabularx}
+\end{reporttable}
+
+\clearpage
+\subsection{Conflicting needs and constraints}\label{req:conflicts}
+
+We identified a conflict when meeting one person's need could make another person's task harder. To find a workable compromise, we compared what each person needed at the time of sale with what they would need later.
+
+Suppose a relative collects two baskets of tomatoes for Bà Tư. Cô Sáu can serve the next customer sooner if she writes only “100,000 VND” in Bà Tư's account. When Bà Tư comes to pay, she may need the words “two baskets of tomatoes” to recognise the purchase. This is why we proposed making the item description optional.
+
+\begin{reporttable}
+\captionof{table}{Balancing speed at the counter with the need to identify a purchase}
+\begin{tabularx}{\linewidth}{@{}P{3.0cm}LL@{}}
+\toprule
+\textbf{Situation} & \textbf{Where needs conflict} & \textbf{Proposed resolution}\\
+\midrule
+A hurried sale & Cô Sáu wants to move the queue along. Bà Tư may later need to recognise the purchase. & Record the unpaid amount immediately. Keep item details optional and flag incomplete sales totals.\\
+\bottomrule
+\end{tabularx}
+\end{reporttable}
+
+Constraints. We looked for conditions that would still limit the work even if everyone agreed on how to keep the ledger.
+
+\textit{Physical.} With one hand on the scales, Cô Sáu has little time to type. She needs to record the amount even when she cannot describe every item.
+
+\textit{Organisational.} Thảo and Hiếu may use the same phone. The phone alone cannot tell Thảo who took a payment. Each entry needs to identify the person on duty.
+
+\textit{Technical.} During an outage, a sale saved on one phone may be missing from the other. Before trying again, the seller needs to know whether the first phone saved it.
+
+\clearpage
+\subsection{Consolidated requirements}\label{req:consolidated}
+
+CUSTOM stage 6. We combined needs that depended on the same records and checked each proposal against the interview answers and the conflict and constraints in Section~\ref{req:conflicts}. Question numbers link to \hyperref[app:interview]{Appendix~\ref*{app:interview}}.
+
+\begin{reporttable}
+\captionof{table}{From interview evidence to proposed requirements}
+\begin{tabularx}{\linewidth}{@{}P{3.05cm}LL@{}}
+\toprule
+\textbf{Topic and questions} & \textbf{What we learned} & \textbf{What the user needs}\\
+\midrule
+Customer lookup\newline \asked{3}, \asked{4}, \asked{13} &
+A relative may collect goods. Two buyers can share a name. Hiếu can lose track of the account. &
+Confirm the household before recording a debt and after an interruption.\\\addlinespace[6pt]
+Debt and payment\newline \asked{1}, \asked{2}, \asked{3}, \asked{5} &
+Cô Sáu records the unpaid part of a sale. A buyer may pay again later. Chú Bảy finds long entries impractical. &
+Allow a quick entry for the unpaid amount. Record each later payment separately.\\\addlinespace[6pt]
+Corrections\newline \asked{6}, \asked{7}, \asked{12} &
+Hiếu may spot a mistake. Thảo and the buyer may need to know who changed the entry. &
+Keep the original entry, the reason for the change and who authorised it. A pending request must leave the balance unchanged.\\\addlinespace[6pt]
+Shared and offline work\newline \asked{7}, \asked{8}, \asked{9}, \asked{14} &
+Hiếu and Thảo may share a phone or work on different devices. Chú Bảy needs to keep selling through an outage. &
+Identify the person making each entry, retain unsent records and distinguish duplicate entries from two real sales.\\\addlinespace[6pt]
+History and reminders\newline \asked{10}, \asked{11}, \asked{12} &
+Thảo chooses how to approach each buyer. Bà Tư wants to check her payments privately. &
+Review one account at a time. Let the owner decide whether, when and how to contact the buyer.\\\addlinespace[6pt]
+Recovery\newline \asked{15}, \asked{19} &
+Hiếu needs earlier entries on a new phone. Thảo wants to control access to the copy. &
+Let the owner verify the stall and backup date, recover the history and identify later entries that may be missing.\\\addlinespace[6pt]
+Daily summary\newline \asked{2}, \asked{5}, \asked{14}, \asked{17} &
+Thảo separates sales from cash received. Cô Sáu may collect an old debt today or record only the unpaid part of a sale. &
+Keep sales, receipts and outstanding debt separate. Flag totals affected by missing figures or pending transfers.\\\addlinespace[6pt]
+Market totals\newline \asked{18}, \asked{19} &
+Ông Lâm wants a market overview. Thảo and Chú Bảy want a say in who sees their figures. &
+Agree on the purpose, recipient and permitted totals before sharing. Keep individual accounts private.\\\addlinespace[6pt]
+Usability at the stall\newline \asked{13}, \asked{16} &
+Hiếu's family uses Vietnamese. Cô Sáu struggles with small controls when her hands are wet. &
+Use clear Vietnamese labels and make controls easy to tap.\\
+\bottomrule
+\end{tabularx}
+\end{reporttable}
+
+\clearpage
+\subsection{User stories and acceptance criteria}\label{req:stories}
+
+We wrote a story for each distinct user goal. A seller needs to record a payment. A buyer needs to verify it in private. Although both use the same entry, each needs a different test. The story about sharing market totals still needs confirmation.
+
+\begin{reporttable}
+\captionof{table}{User goals, reasons and acceptance criteria}
+\begin{tabularx}{\linewidth}{@{}P{1.95cm}P{6.15cm}L@{}}
+\toprule
+\textbf{Role} & \textbf{User story} & \textbf{Acceptance criteria}\\
+\midrule
+Owner & I want to find a buyer by nickname so I can charge the right household. & Each match has its own note. The seller can add a buyer without a phone number.\\[3pt]
+Owner & I want to enter only the unpaid amount so I can keep serving the queue. & Saving 100,000 VND adds that amount to the selected account exactly once.\\[3pt]
+Helper & I want to record a partial payment so I can explain what remains. & A payment of 50,000 against 300,000 leaves 250,000. Overpayments are rejected.\\[3pt]
+Seller & I want to record sales offline so I can keep working through an outage. & After reopening, pending entries remain visible. Retrying adds no duplicate.\\[3pt]
+Owner & I want to restore the ledger on another phone so I can resume work. & Restoring a dated copy recovers the selected stall’s customers, balances and history.\\[3pt]
+Owner & I want to see who made each entry so I can trace it across shifts. & Switching operators preserves the names on earlier records.\\[3pt]
+Helper & I want to report a mistake so the owner can review what changed. & The balance stays the same until the owner approves the change.\\[3pt]
+Owner & I want to compare similar entries so I can avoid charging twice. & Both sources appear. The owner can keep two genuine purchases.\\[3pt]
+Owner & I want to review reminders so I can choose when to contact a buyer. & I can check the name and message. If I wait, nothing is sent.\\[3pt]
+Buyer & I want to check my payments without showing my debt to other people. & Only my account appears. Closing the review hides the amounts.\\[3pt]
+Owner & I want separate totals so I can explain the day's sales and cash receipts. & Sales, receipts and outstanding debt carry distinct labels and a date.\\[3pt]
+Market staff & I want approved totals so I can review market activity while respecting privacy. & Any future report excludes individual customers and unapproved fields.\\
+\bottomrule
+\end{tabularx}
+\end{reporttable}
+
+\clearpage
+\subsection{Requirements prioritization}
+
+We grouped the 12 user stories into eight functions. A sale increases the balance and a repayment reduces it. Both must count exactly once. Offline work, shift changes and duplicate checks all concern a shared ledger. Reminders and private review both depend on one customer's history. Five stories each describe one function. They cover customer lookup, corrections, recovery, the daily summary and market totals.
+
+\begin{reporttable}
+\captionof{table}{Eight functional requirements and their priorities}
+\begin{tabularx}{\linewidth}{@{}P{3.0cm}P{1.85cm}L@{}}
+\toprule
+\textbf{Function} & \textbf{Priority} & \textbf{Required behaviour}\\
+\midrule
+Customer lookup & Must & Search by alias and distinguishing note. Check for existing accounts before creating one. A phone number is optional.\\
+Debt and payment & Must & Add a new debt or subtract a payment exactly once. Accept only positive amounts.\\
+Corrections & Must & Retain the original amount, proposed change, reason, operator and decision.\\
+Shared and offline work & Must & Record who made each entry. Keep unsent records and ask the owner to review possible duplicates.\\
+History and reminders & Must & Restrict the view to one customer. Let the owner choose whether and how to make contact.\\
+Recovery & Must & Verify the stall, backup date and available history before restoring a ledger.\\
+Daily summary & Should & Distinguish sales, receipts and outstanding debt. Flag missing inputs.\\
+Market totals & Later & Agree on the purpose, fields and audience before sharing totals.\\
+\bottomrule
+\end{tabularx}
+\end{reporttable}
+
+Question~\asked{19} asked each person to choose three priorities. Cô Sáu emphasised speed and accuracy. Hiếu needed to keep working offline. Chú Bảy worried about losing the ledger. We weighed the consequences of omitting each function and whether another way to do the work was available.
+
+We marked six functions \textit{Must} because they help prevent lost records, incorrect charges and disclosure of private debts. Sellers can serve customers without a daily summary, so we marked it \textit{Should}.
+
+Prototype scope. We used the six \textit{Must} functions to define nine tasks and their recovery steps. For example, we checked that rejecting a correction left the balance unchanged. We included the daily summary as a tenth task so sellers could compare sales with cash received at closing time. We deferred market reporting until owners agree on which totals to share and with whom.
+
+Chú Bảy's circle raised a separate question. Should an owner be able to mark an entry for private follow-up without setting a due date? We left that idea out of the eight functions and the current prototype.
