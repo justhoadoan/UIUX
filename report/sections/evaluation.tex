@@ -33,6 +33,8 @@ We recorded both transactions with the app in simulated offline mode. After reop
 
 The prototype simulates connectivity and sends no reminders. We excluded market reporting because the owners had yet to agree on what to share (question~\asked{18}).
 
+The checks in this chapter verify how the prototype behaves. We have not yet tested it with vendors at the stall. Section~\ref{sec:eval-plan} describes the planned test.
+
 \clearpage
 \subsection{Applying usability principles at the stall}\label{sec:inspection}
 
@@ -55,6 +57,8 @@ Visibility of system status matters most when the connection drops (I04). The \h
 To give buyers control over what others can see (I05), the seller can open \hyperref[ui:review]{one account} and close it to hide the figures again. A reminder stays in draft while offline. Reconnecting alone cannot send it.
 
 For an uncertain balance (I06), a warning alone would still let the seller collect the wrong amount. The prototype blocks repayment while a dispute or correction is pending. The owner can review the original amount and the reason for the proposed change before deciding.
+
+These responses cover the design side of each concern. I01 and I02 remain open. The entry-time target has not been agreed or measured: S1 allows 8 seconds, while D2 asks for under 5 seconds. The inherited English requirement (FR-09) also conflicts with the Vietnamese-only use reported in D2. I04--I06 are handled on screen but still need evidence from the running app. Table~\ref{tab:issues} summarises the status of each concern.
 
 \clearpage
 \subsection{Checking what changed in the ledger}\label{sec:retest}
@@ -82,6 +86,42 @@ Leave details blank & Neither the repayment nor a new quick entry copied the tom
 We used Hiếu’s account to request a change to Chị Hai’s debt from 150,000 to 100,000 VND. The request left the original amount in place. We switched to Thảo’s account and rejected the request. Chị Hai still owed 150,000 VND. We repeated the scenario and approved the change. The history showed the original 150,000 VND entry and a separate reduction of 50,000 VND, leaving 100,000 VND outstanding.
 
 Keeping both records lets the next person on duty explain why the balance changed. The \hyperref[ui:correction]{approval screen} makes the decision visible, and the history preserves the evidence behind it.
+
+\clearpage
+\subsection{Usability requirements and evaluation plan}\label{sec:eval-plan}
+
+\subsubsection*{Status of the design review}
+
+The six concerns came from an internal review by our team, not from independent experts. Severity uses Nielsen's scale from 0 (not a problem) to 4 (must fix before release).
+
+\begin{reporttable}
+\captionof{table}{Status of the six concerns from the design review}\label{tab:issues}
+\begin{tabularx}{\linewidth}{@{}lP{4.2cm}P{2.7cm}cL@{}}
+\toprule
+\textbf{ID} & \textbf{Concern} & \textbf{Heuristic} & \textbf{Sev.} & \textbf{Status}\\
+\midrule
+I01 & Entry time: 8 s in S1 versus under 5 s in D2, with no timed build & Flexibility and efficiency & 3 & Open\\[4pt]
+I02 & English required by FR-09 versus Vietnamese-only use in D2 & Match with the real world & 2 & Open\\[4pt]
+I03 & Paper records carry item details and unexplained $\circ$, ---, $\times$ marks & Recognition rather than recall & 3 & Item details added (Section~\ref{sec:retest}); marks not yet explained\\[4pt]
+I04 & Local save, sync and backup recover data differently & Visibility of system status & 4 & Shown on screen; app evidence needed\\[4pt]
+I05 & Previews and reminders can expose a buyer's debt & User control and freedom & 4 & Deliberate reveal and send; device test needed\\[4pt]
+I06 & A stale or disputed balance can break settlement & Error prevention & 4 & Repayment blocked; concurrency test needed\\
+\bottomrule
+\end{tabularx}
+\end{reporttable}
+
+\subsubsection*{Measurable targets}
+
+Following ISO 9241-11~\cite{iso}, we set one target for each aspect of usability:
+\begin{itemize}
+\item \textbf{Effectiveness:} at least 80\% of participants complete each scenario without help, and no daily summary shows a wrong balance.
+\item \textbf{Efficiency:} recording a debt from the customer's account takes under 5 seconds, to be agreed against the 8 seconds in S1. Closing the day takes under 60 seconds.
+\item \textbf{Satisfaction:} participants give an average score of at least 4 on a 1--5 scale after the session.
+\end{itemize}
+
+\subsubsection*{Planned test with vendors}
+
+Five vendors from the market will use the Android prototype for six scenarios: record a debt, receive a payment, correct an entry, sync offline entries, send a reminder and close the day. The six scenarios follow the user flows in Section~\ref{task:index}, which come from the task analysis in Section~\ref{task:hta}: recording a debt covers UF01--UF02, and the others match UF03, UF05, UF07, UF08 and UF09. We left out UF04, UF06 and UF10 because they are checks or recovery tasks rather than the daily work at the stall.Each participant will think aloud while working. We will record completion, time, errors and comments, then compare the results with the targets above. Two or three evaluators outside the team will repeat the heuristic review so that the findings do not rely on our own judgement.
 
 \section*{Conclusion}\phantomsection\addcontentsline{toc}{section}{Conclusion}
 
